@@ -1,0 +1,35 @@
+# Security policy and threat model
+
+Only review code with the owner’s authorization. Begin with synthetic data. Never execute submitted code, run builds, install target packages, clone arbitrary URLs or attempt exploitation. Do not expose the local MVP publicly.
+
+## Current posture
+
+M0 provides Git exclusions and workspace checks. The BusyBox smoke test exercises a subset of the worker controls below. Application safeguards remain pending. No security assessment has been completed. Git ignores cannot protect tracked files or detect secrets embedded in ordinary text.
+
+Assets include host credentials, private source, approvals, raw observations, review integrity, API budget and local availability. Assume a trusted local operator and host. Consider malicious contributors, compromised dependencies, misleading model responses, hostile browser content and accidental operator disclosure.
+
+| Boundary and risk | Required controls and negative tests |
+|---|---|
+| Local tree to snapshot, unauthorized reads | Allow approved roots only. Reject absolute child paths, traversal, symlinks, junctions, reparse escapes and unsupported files. Exclude secrets. Limit file count and sizes. Revalidate identity during copy and digest before use. Test path swaps, spaces and changed content. |
+| Snapshot to worker, hostile parser input | Only a trusted launcher selects pinned images, commands and validated argument arrays. No shell. Read-only source and root, non-root user, no network, privileges, capabilities, escalation, daemon socket or host secrets. Limit CPU, RAM, PIDs, time and output. Test actual mount permissions and failure cleanup. |
+| Worker to storage, malformed output | Treat JSON and paths as untrusted. Bound reads, validate shape and scope, retain originals privately and flag incomplete runs. Test truncated and oversized records. |
+| Browser to API, unauthorized access | Loopback binding, restrictive origins and host checks, request limits, typed schemas, parameterized queries, scoped IDs and safe errors. Test foreign origins and cross-snapshot access. |
+| Evidence to model, prompt injection | Separate instructions and evidence. Treat comments, manifests, retrieved guidance and model output as data. Enforce permissions in code for every call. Test embedded commands, forged citations, wrong file IDs, exhaustion and invalid submissions. |
+| Provider to external service, disclosure | Default to mock. Require explicit approval before each hosted request with a preview of data categories, minimal redacted excerpts and cost limits. Deny if redaction or budgeting fails. No live browsing by the investigator. |
+| Review to export, misleading or active content | Keep history, label locally asserted identities, encode untrusted content and exclude secrets and unnecessary excerpts. Test HTML rendering and preservation of severe and unresolved items. |
+
+## Operational limits
+
+Keep runtime material under ignored .threatlens/ with access restricted to its owner. Do not copy it into fixtures. Keep credentials out of frontend bundles, prompts, logs, reports and evaluation records. Audit decisions and IDs without sensitive bodies. Define retention and deletion before ingesting confidential material.
+
+Containers share infrastructure with the host and may have implementation flaws. Local users with filesystem access can alter SQLite. Local identity is unauthenticated. Public deployment requires authentication, authorization, tenant isolation, rate limiting and a separate privacy and deployment review.
+
+Report suspected issues privately to the repository owner with affected revision, impact and minimal sanitized reproduction details. Never post private data or live credentials. Rotate exposed secrets through the owner. No public reporting channel is configured.
+
+## M1 development data
+
+The fixture tests parse synthetic JSON without running embedded text. The labels describe hypothetical observations. They must remain outside future worker mounts and provider inputs. No scanner isolation has been verified.
+
+## Scanner prerequisite checks
+
+Only fixed version commands have run in scanner containers. The archive verifier checks a pinned hash before ZIP inspection. The hash records the approved download and does not establish publisher identity or freshness. Reject missing or changed data and never infer a clean scan from failed prerequisites. Do not reuse the version probe's unbounded stdout capture for scan output.

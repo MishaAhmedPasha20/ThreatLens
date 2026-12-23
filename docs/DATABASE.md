@@ -1,0 +1,50 @@
+# Proposed relational design
+
+No tables or migrations exist yet. Each entity has an opaque primary key and UTC creation time. Each relationship below implies a foreign key. Enable SQLite foreign keys on every connection. Restrict destructive cascades on evidence and history.
+
+```mermaid
+erDiagram
+  REPOSITORY ||--o{ SNAPSHOT : owns
+  SNAPSHOT ||--o{ SOURCE_FILE : contains
+  SOURCE_FILE ||--o{ EXCERPT : locates
+  SNAPSHOT ||--o{ SCAN_JOB : authorizes
+  SCAN_JOB ||--o{ SCANNER_RUN : attempts
+  SCANNER_RUN ||--o{ RAW_RESULT : preserves
+  RAW_RESULT ||--o{ FINDING : yields
+  FINDING ||--o| SOURCE_LOCATION : identifies
+  SOURCE_FILE ||--o{ SOURCE_LOCATION : anchors
+  FINDING ||--o| DEPENDENCY : describes
+  FINDING ||--o{ DUPLICATE_LINK : first
+  FINDING ||--o{ DUPLICATE_LINK : second
+  FINDING ||--o{ EVIDENCE : scopes
+  EXCERPT o|--o{ EVIDENCE : supports
+  GUIDANCE o|--o{ EVIDENCE : informs
+  DEPENDENCY o|--o{ EVIDENCE : documents
+  RAW_RESULT o|--o{ EVIDENCE : originates
+  FINDING ||--o{ INVESTIGATION : prompts
+  INVESTIGATION ||--o{ TOOL_CALL : logs
+  INVESTIGATION ||--o{ RUN_EVIDENCE : receives
+  EVIDENCE ||--o{ RUN_EVIDENCE : binds
+  INVESTIGATION ||--o| SUGGESTION : emits
+  SUGGESTION ||--o{ CITATION : cites
+  RUN_EVIDENCE ||--o{ CITATION : verifies
+  FINDING ||--o{ REVIEW : records
+  SUGGESTION o|--o{ REVIEW : considers
+  EVALUATION_RUN ||--o{ CASE_RESULT : measures
+  INVESTIGATION o|--o{ CASE_RESULT : evaluates
+  SNAPSHOT o|--o{ AUDIT_EVENT : contextualizes
+```
+
+| Group | Fields and invariants |
+|---|---|
+| Repository and snapshot | Name, unique approved canonical root, optional commit, digest, approval and integrity state. Changes require new approval. Unique relative path per snapshot. |
+| Jobs and runs | State, start/end, error code, completeness, scanner version, configuration digest and advisory revision. Unique attempt per job and scanner. Raw objects retain private reference, byte count and digest. |
+| Finding | Title, description, category, scanner severity, rule/advisory, CWE/CVE and fingerprint. Derive scan, snapshot and repository through the run. Require one applicable detail type. |
+| Details | Source file and positive ordered line range, or ecosystem, package, resolved version, manifest, ranges, fixes and references. Allow unknown versions explicitly. |
+| Duplicates | Index snapshot and fingerprint without uniqueness. Use versioned canonical inputs including rule and relative location or advisory, ecosystem, package, version and manifest. Verify candidates before linking. Require ordered distinct IDs and unique pairs within scope. |
+| Evidence | Exactly one origin per row. Keep immutable versioned guidance and excerpt hashes. Unique run/evidence pair. Composite foreign keys constrain citations to that run and reviews to the same finding. |
+| Investigation | Provider, model, mock flag, policy version, state, budgets, latency and usage when available. Unique call sequence per run. Store redacted outcome metadata. |
+| Suggestion and review | Separate constrained disposition and priority columns. Store rationale, uncertainty and citations. Append review sequence, local identity, action, notes, final values and timestamp. Unique sequence per finding. |
+| Audit and evaluation | Actor, event, subject, outcome and time. Dataset revision, configuration, case label, prediction, errors and timing. Unique case per run and comparison arm. |
+
+Index child keys, queue state/time, severity and review history. Use composite scope keys where a link could cross snapshots. Commit state transitions and audit events together. Keep FTS rows synchronized with their authoritative records. Test Alembic upgrades, rollback on invalid links, restart behavior and index consistency.

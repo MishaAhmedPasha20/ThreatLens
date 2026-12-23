@@ -27,3 +27,76 @@ logs/
 # System files
 .DS_Store
 Thumbs.db
+# Local credentials and key material
+.envrc
+.npmrc
+.pypirc
+.netrc
+secrets/
+credentials/
+credentials*.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+id_rsa*
+id_ed25519*
+
+# Confidential inputs and scanner artifacts
+source-snapshots/
+source_snapshots/
+scan_results/
+scanner-results/
+scan-reports/
+reports/
+*.sarif
+*.sarif.json
+*.sarif.gz
+*.pcap
+*.pcapng
+*.log
+*.log.*
+*.dump
+*.db-*
+*.sqlite-*
+*.sqlite3-*
+
+# Build, test and development caches
+build/
+*.egg-info/
+*.py[co]
+.mypy_cache/
+.ruff_cache/
+.tox/
+.coverage
+.coverage.*
+htmlcov/
+coverage/
+.nyc_output/
+.next/
+.vite/
+*.tsbuildinfo
+.cache/
+
+# Local editor and temporary files
+.idea/
+.vscode/
+*.swp
+*~
+Desktop.ini
+
+# Private runtime and credentials
+.threatlens/
+*.p8
+*.keystore
+*.kdbx
+*.token
+*.tfstate*
+.envrc.local
+*.db3
+*.db3-*
+
+# Reviewed synthetic SARIF only
+!/fixtures/curated/*.sarif
+!/evaluation/curated/*.sarif

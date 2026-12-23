@@ -1,0 +1,35 @@
+# ThreatLens handoff
+
+**2026-12-23 - M1 isolation probe passed.** Local single-user application security triage for developers, AppSec, DevSecOps, analysts, students and authorized reviewers. Preserve the distinction between a scanner observation, an evidence-backed suggestion and a human decision. Never infer exploitability from an alert. Operating system and network scanning are out of scope.
+
+## Implementation inventory
+
+Initial main commit 2924489. Local origin targets the intended GitHub repository and main tracks origin/main. Remote visibility was not queried. Keep private. M0 and partial M1 work are saved locally and uncommitted. Reopen this same working directory after restarting. A fresh clone would omit these changes. scripts/check_workspace.py checks initialization and backend/tests/test_fixtures.py validates 19 inert synthetic cases in fixtures/development/cases.json. The workspace check verifies local documentation, Git exclusions and FTS5. No application classes, routes, migrations, scanner rules, language coverage, providers or evaluation results exist.
+
+[Windows setup](docs/WINDOWS_SETUP.md) records tool versions, commands and blockers. Python 3.12 is preferred but absent from launcher inventory. Native 3.14.7 passed an in-memory FTS5 query. Native Python 3.14.7 .venv created. See backend/requirements-windows-py314.txt for exact installed versions including pytest, Ruff and future backend packages. Compatibility with 3.12 remains untested. Recheck after interpreter selection. Docker execution verified below. No known application bugs can be assessed yet.
+
+## Build plan
+
+Use [README](README.md) for stack and [acceptance criteria](docs/MILESTONES.md) for delivery and measurement. Pin supported versions and lock dependencies at introduction. Keep platform paths portable across Windows, Linux and macOS. Record only tested scanner languages and ecosystems. Prioritize bounded resource use, reproducible results, auditability, privacy, accessible UI and explicit failure states.
+
+- M1 introduces fixtures, scanner-configs, infrastructure/docker and backend/app scanner adapters, normalizer and trusted worker launcher. Keep fixture inputs inert and distinguish mock dependency data from approved offline advisories. Preserve original results and duplicates.
+- M2 adds backend migrations, tests, typed API, schemas, models, repositories, security, services and retrieval. [Relational design](docs/DATABASE.md) defines scope and history. [Architecture](docs/ARCHITECTURE.md) defines endpoints, job transitions, worker boundaries and decision records.
+- M3 adds investigator providers, orchestrator, tools and validators. AI_PROVIDER defaults to mock, AI_MODEL identifies the optional model, OLLAMA_BASE_URL selects the local endpoint and OPENAI_API_KEY is a backend-only secret. These names are reserved, currently unread. ChatGPT subscription access is not an application API budget.
+- M4 adds frontend/src pages, components, layouts, hooks, types and services plus backend reporting. Show real scan completeness, severity, categories, decision counts, progress, investigation evidence and uncertainty. Preserve disagreement and unresolved items.
+- M5 adds evaluation and held-out cases. M6 adds workflows and portfolio material. Introduce directories alongside working content. No empty service stubs or speculative Compose file.
+
+[Security policy](SECURITY.md) defines controls and tests. Treat all retrieved text as untrusted. Only allow the five documented tools. Denials must fail safely. No source transfer without approval.
+
+## 2026-12-23 - M1 Linux worker probe
+
+Docker Desktop on desktop-linux served Linux x86_64 on a WSL 2 kernel, client and server 29.10.2, Compose v5.8.1. Desktop status and wsl -l -v reported stopped despite successful execution. The approved BusyBox 1.37.0 digest passed python -I scripts/check_worker.py with a synthetic mount, UID 65534, denied input and root writes, writable scratch, loopback only and cgroup limits of half a CPU, 64 MiB and 32 processes. No scanner ran. Timeout cleanup remains untested.
+
+## Windows restart checkpoint
+
+Restart complete. Scanner prerequisites verified below. See PROGRESS.md.
+
+Verification passed for 16 fixture tests (cache disabled after a cache directory warning), Ruff across scripts and backend after explicit subprocess exit handling, pip check, workspace links, Git exclusions, FTS5 and git diff --check (existing line ending warning). Scanner downloads subsequently approved. Normalization, duplicate handling, bounded output and independent scanner failures remain open.
+
+## 2026-12-23 - M1 scanner prerequisites
+
+Approved registry downloads completed. scripts/check_images.py pins the resolved digests and verified Semgrep 1.189.0 and OSV-Scanner 2.8.1 offline as UID 65534 without host mounts. scripts/check_advisories.py verified the separately approved PyPI all.zip snapshot downloaded on 2026-12-23 by SHA-256 and CRC (27,432 archive entries). Git ignores the archive. No claim of advisory freshness or scanner coverage. 25 tests passed including independent image failures, simulated timeout cleanup and missing or modified data. Ruff passed. No project scan performed. Next implement bounded synthetic worker runs with a local marker rule and read-only PyPI cache, validate JSON and preserve provenance before normalization. Stay in M1.
