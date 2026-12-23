@@ -28,8 +28,14 @@ Report suspected issues privately to the repository owner with affected revision
 
 ## M1 development data
 
-The fixture tests parse synthetic JSON without running embedded text. The labels describe hypothetical observations. They must remain outside future worker mounts and provider inputs. No scanner isolation has been verified.
+The fixture tests parse synthetic JSON without running embedded text. The labels describe hypothetical observations. They must remain outside future worker mounts and provider inputs. See the M1 controls below.
 
 ## Scanner prerequisite checks
 
-Only fixed version commands have run in scanner containers. The archive verifier checks a pinned hash before ZIP inspection. The hash records the approved download and does not establish publisher identity or freshness. Reject missing or changed data and never infer a clean scan from failed prerequisites. Do not reuse the version probe's unbounded stdout capture for scan output.
+Version probes are separate from scanner execution. The archive verifier checks a pinned hash before ZIP inspection. The hash records the approved download and does not establish publisher identity or freshness. Reject missing or changed data and never infer a clean scan from failed prerequisites. Do not reuse the version probe's unbounded stdout capture for scan output.
+
+## M1 enforced scope
+
+Only the pinned synthetic fixtures are supported. No arbitrary source path, target dependency installation, dynamic command, model access, shell or image pull. Workers use desktop-linux, UID/GID 65534, no network except loopback, dropped capabilities, no privilege escalation, read-only root and binds, no daemon socket, one CPU, 1 GiB memory with no extra swap, 64 PIDs and 64 MiB noexec scratch. Docker logging is disabled. Each stream retains at most its first 1 MiB. Overflow fails the attempt. The 120-second deadline covers Docker execution. Timeout triggers forced removal by unique name. Check container.txt if cleanup fails.
+
+Native Windows Python 3.14 creates new run directories with mode 0700. The observed ACL permits the owner, administrators and SYSTEM. Evidence hashes allow local checks but do not prevent a privileged user altering records. Keep synthetic runs private until owner-directed cleanup. No confidential inputs are supported. Tests exercise loopback-only isolation without contacting an external endpoint. Docker Desktop, the host, local checkout and pinned tools remain trusted.

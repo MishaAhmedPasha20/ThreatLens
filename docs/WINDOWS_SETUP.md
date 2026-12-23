@@ -56,3 +56,7 @@ Docker Desktop on desktop-linux served Linux x86_64 on a WSL 2 kernel, client an
 ## Scanner resources on 2026-12-23
 
 Use the exact repository@sha256 references in scripts/check_images.py after approval. The [Semgrep image](https://docs.semgrep.dev/getting-started/quickstart) and [OSV image](https://github.com/google/osv-scanner/blob/main/docs/usage.md) are cached on desktop-linux. Version checks use --pull=never and no host mounts. The [OSV offline instructions](https://google.github.io/osv-scanner/usage/offline-mode/) specify an ecosystem archive under osv-scalibr/PyPI/all.zip. Local cache root is .threatlens/osv. The [PyPI archive](https://osv-vulnerabilities.storage.googleapis.com/PyPI/all.zip) changes over time. A fresh download may differ from the pin in scripts/check_advisories.py. Review and approve updates separately.
+
+## M1 execution
+
+Follow the [root instructions](../README.md) using native Python 3.14 and Docker Desktop with desktop-linux. Use a workspace path without commas for Docker bind syntax. Existing paths with spaces were tested. The sandbox can deny Docker access or private run reads. Use an authorized local owner session. Keep the ACL intact. No automatic cache refresh or native fallback is available.

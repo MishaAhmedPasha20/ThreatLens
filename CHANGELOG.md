@@ -29,3 +29,9 @@ Docker Desktop on desktop-linux served Linux x86_64 on a WSL 2 kernel, client an
 ## 2026-12-23 - M1 scanner prerequisites
 
 Approved registry downloads completed. scripts/check_images.py pins the resolved digests and verified Semgrep 1.189.0 and OSV-Scanner 2.8.1 offline as UID 65534 without host mounts. scripts/check_advisories.py verified the separately approved PyPI all.zip snapshot downloaded on 2026-12-23 by SHA-256 and CRC (27,432 archive entries). Git ignores the archive. No claim of advisory freshness or scanner coverage. 25 tests passed including independent image failures, simulated timeout cleanup and missing or modified data. Ruff passed. No project scan performed. Next implement bounded synthetic worker runs with a local marker rule and read-only PyPI cache, validate JSON and preserve provenance before normalization. Stay in M1.
+
+### 2026-12-23 - M1 isolated baseline
+
+- Added a fixed synthetic launcher, local Semgrep marker, read-only OSV cache, bounded evidence capture and independent run records.
+- Added strict scoped adapters, stable snapshot fingerprints and non-destructive duplicate links.
+- Verified two runs with identical normalized results, 50 tests and live timeout cleanup. One dummy marker and zero fictional package advisory matches.

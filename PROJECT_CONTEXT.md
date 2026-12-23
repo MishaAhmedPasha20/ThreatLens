@@ -1,10 +1,10 @@
 # ThreatLens handoff
 
-**2026-12-23 - M1 isolation probe passed.** Local single-user application security triage for developers, AppSec, DevSecOps, analysts, students and authorized reviewers. Preserve the distinction between a scanner observation, an evidence-backed suggestion and a human decision. Never infer exploitability from an alert. Operating system and network scanning are out of scope.
+**2026-12-23 - M1 baseline implemented, awaiting review.** Local single-user application security triage for developers, AppSec, DevSecOps, analysts, students and authorized reviewers. Preserve the distinction between a scanner observation, an evidence-backed suggestion and a human decision. Never infer exploitability from an alert. Operating system and network scanning are out of scope.
 
 ## Implementation inventory
 
-Initial main commit 2924489. Local origin targets the intended GitHub repository and main tracks origin/main. Remote visibility was not queried. Keep private. M0 and partial M1 work are saved locally and uncommitted. Reopen this same working directory after restarting. A fresh clone would omit these changes. scripts/check_workspace.py checks initialization and backend/tests/test_fixtures.py validates 19 inert synthetic cases in fixtures/development/cases.json. The workspace check verifies local documentation, Git exclusions and FTS5. No application classes, routes, migrations, scanner rules, language coverage, providers or evaluation results exist.
+Initial main commit 2924489. Local origin targets the intended GitHub repository and main tracks origin/main. Remote visibility was not queried. Keep private. M0 and the M1 prerequisite checks are committed at 5348c76. Remaining M1 changes are local. scripts/check_workspace.py checks initialization and backend/tests/test_fixtures.py validates 19 inert synthetic cases in fixtures/development/cases.json. The workspace check verifies local documentation, Git exclusions and FTS5. No API, migrations, providers or evaluation results exist.
 
 [Windows setup](docs/WINDOWS_SETUP.md) records tool versions, commands and blockers. Python 3.12 is preferred but absent from launcher inventory. Native 3.14.7 passed an in-memory FTS5 query. Native Python 3.14.7 .venv created. See backend/requirements-windows-py314.txt for exact installed versions including pytest, Ruff and future backend packages. Compatibility with 3.12 remains untested. Recheck after interpreter selection. Docker execution verified below. No known application bugs can be assessed yet.
 
@@ -12,7 +12,7 @@ Initial main commit 2924489. Local origin targets the intended GitHub repository
 
 Use [README](README.md) for stack and [acceptance criteria](docs/MILESTONES.md) for delivery and measurement. Pin supported versions and lock dependencies at introduction. Keep platform paths portable across Windows, Linux and macOS. Record only tested scanner languages and ecosystems. Prioritize bounded resource use, reproducible results, auditability, privacy, accessible UI and explicit failure states.
 
-- M1 introduces fixtures, scanner-configs, infrastructure/docker and backend/app scanner adapters, normalizer and trusted worker launcher. Keep fixture inputs inert and distinguish mock dependency data from approved offline advisories. Preserve original results and duplicates.
+- M1 uses fixtures, scanner-configs and backend/app scanner adapters, normalizer and trusted worker launcher. Keep fixture inputs inert and distinguish mock dependency data from approved offline advisories. Preserve original results and duplicates.
 - M2 adds backend migrations, tests, typed API, schemas, models, repositories, security, services and retrieval. [Relational design](docs/DATABASE.md) defines scope and history. [Architecture](docs/ARCHITECTURE.md) defines endpoints, job transitions, worker boundaries and decision records.
 - M3 adds investigator providers, orchestrator, tools and validators. AI_PROVIDER defaults to mock, AI_MODEL identifies the optional model, OLLAMA_BASE_URL selects the local endpoint and OPENAI_API_KEY is a backend-only secret. These names are reserved, currently unread. ChatGPT subscription access is not an application API budget.
 - M4 adds frontend/src pages, components, layouts, hooks, types and services plus backend reporting. Show real scan completeness, severity, categories, decision counts, progress, investigation evidence and uncertainty. Preserve disagreement and unresolved items.
@@ -33,3 +33,12 @@ Verification passed for 16 fixture tests (cache disabled after a cache directory
 ## 2026-12-23 - M1 scanner prerequisites
 
 Approved registry downloads completed. scripts/check_images.py pins the resolved digests and verified Semgrep 1.189.0 and OSV-Scanner 2.8.1 offline as UID 65534 without host mounts. scripts/check_advisories.py verified the separately approved PyPI all.zip snapshot downloaded on 2026-12-23 by SHA-256 and CRC (27,432 archive entries). Git ignores the archive. No claim of advisory freshness or scanner coverage. 25 tests passed including independent image failures, simulated timeout cleanup and missing or modified data. Ruff passed. No project scan performed. Next implement bounded synthetic worker runs with a local marker rule and read-only PyPI cache, validate JSON and preserve provenance before normalization. Stay in M1.
+
+## 2026-12-23 - M1 scanner baseline ready for review
+
+Starting revision 5348c76. Two completed offline runs on the approved synthetic development data produced identical normalized results. Semgrep 1.189.0 scanned 17 Python excerpts with one local marker rule and reported one INFO observation in credential-a.py. OSV-Scanner 2.8.1 loaded the approved PyPI archive and parsed both fictional package manifests with zero matches. No observed duplicates. Positive advisory and duplicate scenarios used mock unit records only. No exploitability or accuracy inference.
+
+Verified raw sizes, SHA-256 and normalization replay for both runs. Live BusyBox mount, user, capability, loopback and cgroup checks passed. The same launcher removed a sleeping probe on timeout and Docker inspection confirmed worker restrictions. The 50 backend tests passed with pytest caching disabled, including output bounds, malformed and partial JSON, missing data, scope checks, independent failures and stable duplicate links. Ruff passed after import and literal formatting fixes. No additional downloads, native scans, target execution or M2 work.
+
+Next review this uncommitted baseline with the owner. Wait for explicit M2 approval before starting database migrations and foreign key tests. Remaining limits include a single marker rule, no positive live advisory, trusted local host and no arbitrary project ingestion.
+Final checks passed for 10 documents and links, 20 Git paths, SQLite FTS5, pip check and git diff --check with Windows line-ending warnings. No staged files.

@@ -16,7 +16,7 @@ s
 - [x] Document requirements, architecture, database, risks and acceptance gates.
 - [x] Verify documentation links and Git exclusions.
 - [x] Owner approved continuation after M0.
-- [ ] M1 - Scanner baseline
+- [x] M1 - Scanner baseline implemented, owner review pending
 - [ ] M2 - Backend and retrieval
 - [ ] M3 - Investigator
 - [ ] M4 - UI and review
@@ -37,7 +37,7 @@ Previous checkpoint 2026-12-22T22:24:30.5964712+05:00
 - [x] Updated README, context, tracker, changelog, security and Windows setup.
 - [x] Windows restart completed for Docker Desktop and WSL 2 configuration. Previous checks showed virtualization unavailable and Docker CLI missing. No scanner tests run.
 - [x] Reopen the same local workspace. Follow [restart diagnostics](PROJECT_CONTEXT.md#windows-restart-checkpoint) to check WSL 2, Docker client and server, Linux engine mode and Compose.
-- [ ] Only after verification, continue M1 worker isolation and scanner integration. Keep all local changes unstaged and uncommitted unless authorized.
+- [x] Only after verification, continue M1 worker isolation and scanner integration. Keep all local changes unstaged and uncommitted unless authorized.
 Previous update 2026-12-22T23:02:14.4619123+05:00
 
 ## 2026-12-23 - M1 Linux worker probe
@@ -49,3 +49,12 @@ Verification passed for 16 fixture tests (cache disabled after a cache directory
 ## 2026-12-23 - M1 scanner prerequisites
 
 Approved registry downloads completed. scripts/check_images.py pins the resolved digests and verified Semgrep 1.189.0 and OSV-Scanner 2.8.1 offline as UID 65534 without host mounts. scripts/check_advisories.py verified the separately approved PyPI all.zip snapshot downloaded on 2026-12-23 by SHA-256 and CRC (27,432 archive entries). Git ignores the archive. No claim of advisory freshness or scanner coverage. 25 tests passed including independent image failures, simulated timeout cleanup and missing or modified data. Ruff passed. No project scan performed. Next implement bounded synthetic worker runs with a local marker rule and read-only PyPI cache, validate JSON and preserve provenance before normalization. Stay in M1.
+
+## 2026-12-23 - M1 scanner baseline ready for review
+
+Starting revision 5348c76. Two completed offline runs on the approved synthetic development data produced identical normalized results. Semgrep 1.189.0 scanned 17 Python excerpts with one local marker rule and reported one INFO observation in credential-a.py. OSV-Scanner 2.8.1 loaded the approved PyPI archive and parsed both fictional package manifests with zero matches. No observed duplicates. Positive advisory and duplicate scenarios used mock unit records only. No exploitability or accuracy inference.
+
+Verified raw sizes, SHA-256 and normalization replay for both runs. Live BusyBox mount, user, capability, loopback and cgroup checks passed. The same launcher removed a sleeping probe on timeout and Docker inspection confirmed worker restrictions. The 50 backend tests passed with pytest caching disabled, including output bounds, malformed and partial JSON, missing data, scope checks, independent failures and stable duplicate links. Ruff passed after import and literal formatting fixes. No additional downloads, native scans, target execution or M2 work.
+
+Next review this uncommitted baseline with the owner. Wait for explicit M2 approval before starting database migrations and foreign key tests. Remaining limits include a single marker rule, no positive live advisory, trusted local host and no arbitrary project ingestion.
+Final checks passed for 10 documents and links, 20 Git paths, SQLite FTS5, pip check and git diff --check with Windows line-ending warnings. No staged files.

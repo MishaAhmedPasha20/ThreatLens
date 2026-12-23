@@ -1,0 +1,6 @@
+rules:
+  - id: synthetic-marker
+    languages: [python]
+    message: Synthetic fixture marker
+    severity: INFO
+    pattern: password = "DUMMY_ONLY_NEVER_VALID"

@@ -13,3 +13,7 @@ Read this file, PROJECT_CONTEXT.md, PROGRESS.md, recent CHANGELOG.md and relevan
 - Preserve history and unrelated work. Review tracked and untracked files for secrets and sensitive material before staging, then inspect staged changes. Recommend logical commits. Require explicit approval for commits, pushes, remote changes, branch deletion or publication. Never rewrite history or force push.
 - After each meaningful change run relevant positive and negative tests. Record actual outcomes, skipped checks, blockers and exact next task in context and progress. Append changelog history. Update this guide, README, security and design docs when affected.
 - Done means verified behavior, tested controls, accurate docs and a reviewed diff. Report files, decisions, commands, results, gaps, acceptance, interview lesson, suggested commit and next step. Wait for approval.
+
+## M1 review gate
+
+Use the validation and offline integration commands in README.md. Never repin changed fixtures, rules or cache content merely to make a check pass. Treat generated evidence as private. M2 requires explicit owner approval.

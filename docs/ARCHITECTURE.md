@@ -1,6 +1,6 @@
 # Architecture and decisions
 
-All components below are proposed. The local user controls approval. A code comment, scanner message or AI response has no authority to change policy.
+Only the synthetic worker flow is implemented. The local user controls approval. A code comment, scanner message or AI response has no authority to change policy.
 
 ## Data flow and trust boundaries
 
@@ -83,3 +83,11 @@ Persist queued, running, completed, incomplete and failed states. Claim jobs tra
 - **D2** SQLite and FTS5 keep retrieval reproducible and local. Revisit server databases or embeddings only after measuring contention or retrieval misses.
 - **D3** Mock first for deterministic policy tests and no API cost. Mock behavior cannot establish real model quality.
 - **D4** Retain observations, recommendations and decisions separately so a reviewer can reconstruct disagreements. A duplicate link retains both originals.
+
+## Implemented M1 worker flow
+
+backend/app/baseline.py checks LF-normalized fixture and rule hashes, stages only synthetic source or manifests and verifies the staged archive. backend/app/worker.py fixes the Docker context, digests, options and arguments. Each invocation uses a fresh private run directory, two read-only mounts, bounded concurrent pipe readers and separate per-tool status. No Compose services are required. A failed preflight, launch, cleanup, timeout, oversize stream, scanner error or invalid report cannot produce a successful empty report.
+
+backend/app/normalize.py requires complete input paths, expected versions or package identities and compatible exit codes. OSV must log loading the pinned database. JSON rejects duplicate keys, nonfinite numbers and unexpected shapes. At most 256 top-level results are accepted. Separate raw streams preserve scanner details. Each manifest includes UTC times, file hashes, image, command arguments, configuration digest, exit when available and evidence lengths and hashes.
+
+Fingerprint v1 hashes canonical JSON containing the fixture digest, tool and relative path with rule and span or advisory, ecosystem, package and version. Severity is excluded. Exact canonical equality within a tool attempt links duplicate_of to the first zero-based index. Every observation remains available. Cross-run persistence remains future work.

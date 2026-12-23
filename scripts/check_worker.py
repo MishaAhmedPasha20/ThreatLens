@@ -64,6 +64,18 @@ def main() -> None:
         probe("touch", "/test", denied=True)
         if probe("ls", "/sys/class/net") != "lo":
             raise RuntimeError("Unexpected network interfaces")
+        status = dict(
+            line.split(":", 1)
+            for line in probe("cat", "/proc/self/status").splitlines()
+            if ":" in line
+        )
+        if (
+            any(int(status[field], 16) for field in ("CapEff", "CapPrm", "CapBnd"))
+            or int(status["NoNewPrivs"]) != 1
+        ):
+            raise RuntimeError("Unexpected privileges")
+        if "/var/run/docker.sock" in probe("cat", "/proc/self/mountinfo"):
+            raise RuntimeError("Unexpected daemon mount")
         limits = probe(
             "cat",
             "/sys/fs/cgroup/memory.max",

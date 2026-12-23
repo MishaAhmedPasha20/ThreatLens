@@ -2,7 +2,7 @@
 
 Security reviewers often have to reconstruct why a scanner flagged a line or package. ThreatLens aims to keep the original observation, supporting and conflicting evidence, a suggested response and the reviewer’s decision together.
 
-**Milestone 1 • synthetic fixture validation.** The repository includes [19 synthetic development cases](fixtures/README.md), fixture tests and a local workspace check. There is no runnable application, scanner integration, tested language coverage or evaluation result yet.
+**Milestone 1 • offline synthetic scanner baseline.** The repository includes [19 synthetic development cases](fixtures/README.md), fixture tests and a local workspace check. The scanner CLI is available. The API, UI and evaluation remain planned.
 
 ## Proposed workflow
 
@@ -56,4 +56,21 @@ For a new Windows environment with Python 3.14, use python -m venv .venv then .\
 
 ## M1 offline prerequisites
 
-Run python -I scripts/check_images.py and python -I scripts/check_advisories.py after approved downloads. These check pinned tool versions and the PyPI archive independently. See [Windows setup](docs/WINDOWS_SETUP.md). No scan coverage has been measured.
+Run python -I scripts/check_images.py and python -I scripts/check_advisories.py after approved downloads. These check pinned tool versions and the PyPI archive independently. See [Windows setup](docs/WINDOWS_SETUP.md). The smoke tests below cover only the pinned fixtures.
+
+## Run the M1 baseline
+
+Use the native Windows 3.14 virtual environment with the three pinned images and approved archive already cached. Run from the trusted repository root.
+
+```powershell
+python -I scripts/check_workspace.py
+python -I scripts/check_worker.py
+.\.venv\Scripts\python.exe -m scripts.check_timeout
+.\.venv\Scripts\python.exe -m backend.app.baseline
+.\.venv\Scripts\python.exe -m pytest -q -p no:cacheprovider backend/tests
+.\.venv\Scripts\python.exe -m ruff check backend scripts
+```
+
+The CLI accepts no project paths. It prints a run ID and each tool's status, exit code and observation count. Any incomplete tool makes the overall command fail. Inspect ignored .threatlens/runs/<run-id>/<tool>/ for run.json, captured stdout and stderr, and findings.json on success. Do not commit these files.
+
+On the approved fixtures one local rule matched the dummy marker once in 17 Python excerpts. OSV recognized both fictional package versions and returned zero advisories. This narrow check measures pipeline behavior only. See [worker design](docs/ARCHITECTURE.md) and [security limits](SECURITY.md).
