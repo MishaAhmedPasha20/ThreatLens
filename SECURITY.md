@@ -45,3 +45,15 @@ Native Windows Python 3.14 creates new run directories with mode 0700. The obser
 Bind only to 127.0.0.1:8000 with proxy headers and access logs disabled. Require a loopback peer, exact Host, absent or same-origin Origin and JSON POST. Limit bodies to 4096 bytes and query strings to 1024 bytes. Local clients are unauthenticated and can assert approvals. Do not publish or tunnel this service.
 
 Only the bundled synthetic root is accepted. Reparse checks, link count, identity and pinned digests supplement a trusted checkout. Keep the database, OS lock and attempt files private. The API and consumer run separately under a trusted local account without OS privilege separation. Interrupted attempts may leave evidence files. Keep them until owner-directed cleanup.
+
+## M3 mock boundary
+
+Only the trusted deterministic mock runs. Its tool interface offers no shell, filesystem, database handle, network client or provider selection. This Python interface cannot sandbox arbitrary provider code. Evidence is untrusted. The provider receives no labels. Eight calls include submission. Denials end the run. A five-second monotonic deadline bounds provider waiting and is checked around tools. Late replies cannot dispatch tools. Running threads and SQLite queries are not forcibly terminated.
+
+Limit serialized arguments to 4096 bytes and returned data to 2048 bytes per item and 8192 bytes total. Only line 1 of the attached single-line file is available. Searches return up to three curated notes. Cite the returned finding and corresponding source or package data. Reject repeated, unknown and cross-run tokens. Citation validity cannot prove the conclusion. Log tool names and outcomes without arguments or exception text. Require independent human review. No automatic closure or hosted calls.
+
+## M4 to M6
+
+The compiled frontend is served locally under the API origin. Never expose Vite, the API or the worker publicly. Text rendering uses React escaping. Report fields are allowlisted. HTML escapes content and disables active resources. Markdown uses an indented literal block. Downloads exclude raw streams, source excerpts, identity and free-form notes. Never enter secrets in review notes. The local reviewer label is unauthenticated. Reviews append history and cannot lower the original scanner severity.
+
+Only synthetic demo artifacts in docs/demo are intended for review. The named example.sarif exception does not allow arbitrary SARIF files. The demo uses a disposable database and scripted reviewer inputs. No actual credentials are required. The holdout is separate from the development fixture. Automated workflow checks do not launch scanners or publish data.

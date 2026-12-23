@@ -100,3 +100,4 @@ Desktop.ini
 # Reviewed synthetic SARIF only
 !/fixtures/curated/*.sarif
 !/evaluation/curated/*.sarif
+!/docs/demo/example.sarif

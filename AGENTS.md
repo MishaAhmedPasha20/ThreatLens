@@ -21,3 +21,11 @@ Use the validation and offline integration commands in README.md. Never repin ch
 ## M2 review gate
 
 M2 was approved after M1 commit 8f9ace6. Follow docs/M2_LAB.md with fresh test storage. Keep the synthetic scope. Tell the owner when a commit is ready. Wait for explicit M3 approval.
+
+## M3 review gate
+
+M3 was approved after M2 commit 56f6ae5. Run docs/M3_LAB.md with the deterministic mock only. Keep human review mandatory. Stop for owner approval before M4.
+
+## Local release checkpoint
+
+The owner requested the remaining milestones together. Use docs/DASHBOARD.md for local checks. Preserve any staged M3 changes, keep runtime files ignored and check the frozen evaluation digest. Do not claim a GitHub Actions result until verified after an owner-authorized push. Keep the local synthetic scope and review any proposed publication separately.

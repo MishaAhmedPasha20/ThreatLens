@@ -59,3 +59,7 @@ Invoke-RestMethod "$base/audit?limit=10"
 The worker claims the oldest queued job. If other jobs were queued first, check the job ID and run the worker again as needed. Stop Uvicorn with Ctrl+C. Run the worker once after a crash to reconcile interrupted jobs. A retry requires a new POST to scans. A repeated approval returns 409.
 
 The OpenAPI document is at /openapi.json on the local listener. Use GET for inspection. Send JSON objects for POST, including an empty object for snapshot creation and queueing. Consult [security limits](../SECURITY.md) before using the API. No UI or authentication is included.
+
+## Compatibility with M3
+
+The migration now targets 0002. The disposable check also runs the [mock investigation](M3_LAB.md) after verifying the scan.

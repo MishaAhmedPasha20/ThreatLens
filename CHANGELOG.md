@@ -42,3 +42,24 @@ Approved registry downloads completed. scripts/check_images.py pins the resolved
 - Added transactional Alembic migration, sealed synthetic approvals, recoverable queue and separate worker command.
 - Preserved raw streams and scoped evidence, indexed excerpt and guidance text, and tested FastAPI restrictions.
 - Verified 66 tests and an end-to-end disposable offline scan. No new dependencies.
+
+### 2026-12-23 - M3 mock investigator
+
+- Added scoped evidence tools, citation enforcement and mandatory review.
+- Added revision 0002, immutable investigation history and scoped FastAPI endpoints.
+- Verified 93 tests and offline scanner-to-mock integration. Added the M3 lab.
+
+### 2026-12-23 - M4 review dashboard
+
+- Added React and TypeScript UI, append-only scoped review migration, latest-decision summary and sanitized JSON, Markdown, HTML and SARIF.
+- Verified desktop and mobile flows in Chrome with cached scanners and disposable data.
+
+### 2026-12-23 - M5 evaluation
+
+- Froze 48 held-out hypothetical reports and measured matched outcomes, citation membership, severe abstentions, duplicate links and a denied tool probe.
+- Reported zero binary decision coverage with the mock. Retested isolation and timeout cleanup.
+
+### 2026-12-23 - M6 portfolio preparation
+
+- Added a Windows GitHub Actions workflow, synthetic examples, screenshots, interview notes and release checklist.
+- Verified 97 Python tests and three frontend tests locally. Hosted CI remains pending.

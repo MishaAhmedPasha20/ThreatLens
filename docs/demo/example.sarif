@@ -1,0 +1,61 @@
+{
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "ThreatLens"
+        }
+      },
+      "invocations": [
+        {
+          "executionSuccessful": true
+        }
+      ],
+      "properties": {
+        "scope": "Synthetic development fixtures",
+        "job": "349761ea378549398e5723cb21200451",
+        "state": "completed",
+        "runs": [
+          {
+            "tool": "osv",
+            "status": "complete"
+          },
+          {
+            "tool": "semgrep",
+            "status": "complete"
+          }
+        ]
+      },
+      "results": [
+        {
+          "ruleId": "semgrep",
+          "level": "note",
+          "message": {
+            "text": "Synthetic scanner observation"
+          },
+          "properties": {
+            "id": "8bd06b68f8ce496699f0f372a2ac4e6b",
+            "path": "credential-a.py",
+            "tool": "semgrep",
+            "severity": "INFO",
+            "mock": "likely_false_positive",
+            "decision": "needs_review",
+            "priority": "informational",
+            "action": "override",
+            "unresolved": true
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "credential-a.py"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

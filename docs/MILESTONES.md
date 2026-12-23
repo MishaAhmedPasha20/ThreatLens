@@ -18,4 +18,8 @@ Freeze labels before testing. Compare the scanner-only baseline (each reported i
 
 For binary labels use supported as positive and likely_false_positive as negative. Report decided-case precision TP/(TP+FP), recall TP/(TP+FN), F1 as their harmonic mean and false-positive rate FP/(FP+TN). Report undefined denominators as unavailable. Show coverage and separate all-positive recall counting abstained positives as missed, including a severe-only slice. List each severe miss or dismissal. Score duplicates by correct target and ambiguous cases by expected abstention separately.
 
-Report needs_review frequency, appropriate abstentions among insufficient cases, valid in-scope citations per citation, uncited required claims and manual evidence support ratings. Distinguish denied requests from unauthorized executions. Record latency distribution, scanner and provider versions, dataset digest, configuration, sanitized per-case outcomes, errors and limitations. Report tokens, cost and reviewer time only when observed. No measurements exist yet.
+Report needs_review frequency, appropriate abstentions among insufficient cases, valid in-scope citations per citation, uncited required claims and manual evidence support ratings. Distinguish denied requests from unauthorized executions. Record latency distribution, scanner and provider versions, dataset digest, configuration, sanitized per-case outcomes, errors and limitations. Report tokens, cost and reviewer time only when observed. Recorded measurements are in the held-out report.
+
+## Implementation evidence
+
+The [dashboard lab](DASHBOARD.md), [held-out report](EVALUATION.md) and [release checklist](PORTFOLIO.md) document local M4 to M6 evidence. The hosted CI run remains pending an owner-authorized push.

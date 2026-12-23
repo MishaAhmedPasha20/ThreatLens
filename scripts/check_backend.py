@@ -59,6 +59,24 @@ def main() -> None:
             print(
                 "Verified approval, queue, both runs, raw reference and first ranked excerpt"
             )
+            history = url + "/findings/" + findings[0]["id"] + "/investigations"
+            report = post(history, {})
+            stored = (
+                client.get("/api/v1" + history + "/" + report["id"])
+                .raise_for_status()
+                .json()
+            )
+            if (
+                report != stored
+                or report["provider"] != "mock"
+                or report["state"] != "suggested"
+                or report["suggestion"]["disposition"] != "likely_false_positive"
+                or not report["suggestion"]["review_required"]
+                or set(report["suggestion"]["evidence_ids"])
+                != {e["id"] for e in report["evidence"]}
+            ):
+                raise RuntimeError("Unexpected mock report")
+            print("Verified mock triage, scoped citations, history and required review")
 
 
 if __name__ == "__main__":

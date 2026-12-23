@@ -64,3 +64,11 @@ Follow the [root instructions](../README.md) using native Python 3.14 and Docker
 ## Backend verification
 
 Use a regular owner PowerShell session with the [M1 lab](M1_LAB.md) and [M2 lab](M2_LAB.md). The sandbox blocked the asyncio socket pair used by FastAPI TestClient. A fresh ignored pytest base directory avoided ACL conflicts. Starlette warns about the pinned httpx integration. Review replacement dependencies before changing pins.
+
+## Mock investigation
+
+Use the [M3 lab](M3_LAB.md). Revision 0002 uses the existing pins. Stop local processes and privately back up persistent data before upgrading. Automated checks use disposable databases.
+
+## Dashboard and release checks
+
+Use the [dashboard instructions](DASHBOARD.md) with the pinned npm lockfile and native Node 24. Run the API only on 127.0.0.1 port 8000. Vite needs normal project-path access. The browser demo uses installed Chrome via playwright-core. No browser download or system install is needed in the tested workspace. Use a fresh ignored pytest directory as in the [backend lab](M2_LAB.md).

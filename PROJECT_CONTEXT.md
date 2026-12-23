@@ -1,10 +1,10 @@
 # ThreatLens handoff
 
-**2026-12-23 - M2 backend implemented, awaiting review.** Local single-user application security triage for developers, AppSec, DevSecOps, analysts, students and authorized reviewers. Preserve the distinction between a scanner observation, an evidence-backed suggestion and a human decision. Never infer exploitability from an alert. Operating system and network scanning are out of scope.
+**2026-12-23 - M4 to M6 implemented locally, hosted CI pending.** Local single-user application security triage for developers, AppSec, DevSecOps, analysts, students and authorized reviewers. Preserve the distinction between a scanner observation, an evidence-backed suggestion and a human decision. Never infer exploitability from an alert. Operating system and network scanning are out of scope.
 
 ## Implementation inventory
 
-Initial main commit 2924489. Local origin targets the intended GitHub repository and main tracks origin/main. Remote visibility was not queried. Keep private. M0 and the M1 prerequisite checks are committed at 5348c76. M1 is committed at 8f9ace6. M2 is local. scripts/check_workspace.py checks initialization and backend/tests/test_fixtures.py validates 19 inert synthetic cases in fixtures/development/cases.json. The workspace check verifies local documentation, Git exclusions and FTS5. See the M2 handoff below. No investigator providers or evaluation results exist.
+Initial main commit 2924489. Local origin targets the intended GitHub repository and main tracks origin/main. Remote visibility was not queried. Keep private. M0 and the M1 prerequisite checks are committed at 5348c76. M1 is committed at 8f9ace6. M2 is committed at 56f6ae5. M3 is staged. Later changes are unstaged. scripts/check_workspace.py checks initialization and backend/tests/test_fixtures.py validates 19 inert synthetic cases in fixtures/development/cases.json. The workspace check verifies local documentation, Git exclusions and FTS5. Only a mock provider is active. See the final local handoff below for measured results.
 
 [Windows setup](docs/WINDOWS_SETUP.md) records tool versions, commands and blockers. Python 3.12 is preferred but absent from launcher inventory. Native 3.14.7 passed an in-memory FTS5 query. Native Python 3.14.7 .venv created. See backend/requirements-windows-py314.txt for exact installed versions including pytest, Ruff and future backend packages. Compatibility with 3.12 remains untested. Recheck after interpreter selection. Docker execution verified below. No known application bugs can be assessed yet.
 
@@ -50,3 +50,22 @@ Owner approved M2 following M1 commit 8f9ace6. Added [M1 study and testing](docs
 The sandbox blocked the asyncio socket pair. Default temporary directory permissions caused 23 setup errors. Reran in the authorized owner context with a fresh ignored test directory. All 66 tests passed including a real Windows junction rejection. Starlette warns about the pinned httpx TestClient integration. Disposable integration verified Semgrep 1, OSV 0, raw reference and top-ranked marker excerpt. Local Uvicorn returned 200, 201 and 422 for health, registration and invalid path and was shut down. No persistent user database was initialized. Only synthetic input was tested. Ruff, pip check, 12 documents, 22 Git paths, FTS5 and diff checks passed.
 
 Next review and commit M2 if accepted. Wait for explicit M3 approval before implementing the deterministic mock investigator and scoped tool policy. No M3 code, staging, commits or pushes in this step.
+
+## 2026-12-23 - M3 mock investigator ready for review
+
+Started from clean M2 commit 56f6ae5. Added a mock provider, five scoped tools, strict schema, orchestrator, migration 0002, API history and [M3 lab](docs/M3_LAB.md). No downloads, hosted calls or persistent user database changes.
+
+All 93 tests passed including 27 investigator checks. Verified upgrade from populated 0001, scoped history, injection handling, duplicates, abstention, eight-call exhaustion, slow replies, citation denial, immutable suggestions and mandatory review. Starlette still warns about the pinned httpx integration. Disposable offline integration returned Semgrep 1 and OSV 0 and retrieved a mock likely_false_positive suggestion with scoped citations for the dummy marker. No real model accuracy measurement.
+
+Next review and commit M3 if accepted. Wait for M4 approval before implementing append-only reviewer decisions, UI and exports.
+Ruff, pip check, SQLite FTS5, 13 documents, 22 Git path checks and git diff --check passed with Git line-ending warnings. No files staged.
+
+## 2026-12-23 - M4 to M6 local handoff
+
+The owner requested the remaining milestones together and approved local frontend dependencies. HEAD was 56f6ae5. The existing 20-file M3 index was preserved. M4 to M6 changes remain unstaged. No commits, pushes, deployment or external model calls. The persistent user database was not migrated.
+
+- M4 added revision 0003, append-only reviews, scoped exports and the responsive same-origin React [dashboard](docs/DASHBOARD.md). Local npm pins and lockfile are present. The first mobile test caught table overflow. Corrected it and an ambiguous browser selector. The final disposable Chrome demo passed desktop and mobile checks, mock investigation, acceptance, override, four exports, filter and empty results, re-investigation, new snapshot approval, queueing and an API failure state. Cached scanners returned Semgrep 1 and OSV 0. The demo server stopped.
+- M5 froze 48 hypothetical observations outside the development set. [Evaluation](docs/EVALUATION.md) reproduced 8/8 duplicate links, 8/8 ambiguous abstentions and 144/144 structurally valid citations. All 32 binary examples were deferred including six severe positives. No accuracy improvement demonstrated. One explicit forbidden probe was denied with zero unauthorized tool executions observed. Live offline isolation, cleanup, pinned image and archive checks passed. No independent human ratings were collected.
+- M6 prepared the Windows CI workflow, synthetic examples, screenshots, release checklist, interview and resume notes in the [portfolio](docs/PORTFOLIO.md). A clean source copy passed 97 backend tests with the existing pinned Python environment. Fresh offline npm ci, three Vitest tests, ESLint and TypeScript/Vite build passed. Ruff, pip check, 16 documents, 25 Git paths, FTS5 and diff checks passed. Normal owner-session permissions were needed for Vite and local test sockets. Warnings include Starlette TestClient deprecation, ignored client directives and Windows line endings. Reviewed Git-visible files for private material. The example API key field is empty.
+
+Next review and commit the existing M3 index separately. Review remaining changes before staging. A fresh Python install was not performed. Hosted GitHub Actions still requires an authorized push and run verification. No release publication is authorized.

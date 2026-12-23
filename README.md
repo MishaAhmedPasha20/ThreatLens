@@ -2,9 +2,9 @@
 
 Security reviewers often have to reconstruct why a scanner flagged a line or package. ThreatLens aims to keep the original observation, supporting and conflicting evidence, a suggested response and the reviewer’s decision together.
 
-**Milestone 2 - local backend and retrieval.** The repository includes [19 synthetic development cases](fixtures/README.md), fixture tests and a local workspace check. The CLI and API are available. The UI and evaluation remain planned.
+**Local dashboard, review and evaluation.** The repository includes [19 synthetic development cases](fixtures/README.md), fixture tests and a local workspace check. Use the [dashboard guide](docs/DASHBOARD.md) to build the UI, migrate SQLite and start the local server.
 
-## Proposed workflow
+## Workflow
 
 ```mermaid
 flowchart LR
@@ -31,7 +31,7 @@ git status --short --branch
 
 No dependency installation or configuration is needed for this check. See [Windows setup](docs/WINDOWS_SETUP.md) for prerequisites, Docker diagnostics and future environment setup. See the M2 lab below for server commands.
 
-## Planned stack and roadmap
+## Components
 
 1. Isolated Semgrep and OSV-Scanner workers on Linux containers.
 2. FastAPI, Pydantic, Uvicorn, SQLAlchemy, Alembic and SQLite FTS5 for local evidence.
@@ -82,3 +82,17 @@ Start with the [M1 test and study guide](docs/M1_LAB.md). The [M2 lab](docs/M2_L
 ```powershell
 .\.venv\Scripts\python.exe -m scripts.check_backend
 ```
+
+## M3 mock investigation
+
+Follow the [M3 lab](docs/M3_LAB.md) to upgrade and inspect a report. The disposable backend check now includes mock investigation and citation replay. All suggestions require human review. No external model is active.
+
+## Demo and verification
+
+- [Launch and review](docs/DASHBOARD.md) with the signed-off synthetic fixture and separate trusted worker.
+- [Evaluation method and limitations](docs/EVALUATION.md) with per-case data and severe abstentions.
+- [Portfolio, sample exports and interview notes](docs/PORTFOLIO.md).
+
+![Synthetic desktop dashboard](docs/demo/overview.png)
+
+The mock abstained on every held-out binary case. The dashboard is a demonstration of evidence handling and review controls. Do not use this prototype for production decisions.

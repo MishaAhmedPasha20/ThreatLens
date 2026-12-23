@@ -1,6 +1,6 @@
 # Architecture and decisions
 
-The synthetic workers and M2 backend are implemented. The local user controls approval. A code comment, scanner message or AI response has no authority to change policy.
+The synthetic workers, API, mock investigator and review dashboard are implemented. The local user controls approval. A code comment, scanner message or AI response has no authority to change policy.
 
 ## Data flow and trust boundaries
 
@@ -99,3 +99,19 @@ api.py exposes /api/v1 and local.py checks the peer, host, origin and request si
 database.py uses SQLAlchemy for Alembic upgrades and parameterized sqlite3 transactions at runtime. retrieval.py quotes literal FTS phrases and joins hits by stable IDs. jobs.py holds an OS lock while claiming and processing one job. A fresh consumer marks abandoned running jobs incomplete with reason interrupted. Retry creates a new job. Only the consumer launches M1 workers. It checks input and stream hashes and replays normalization before committing each run independently.
 
 The API supports scoped snapshot, job, finding and audit pagination, tool and severity filters, and bounded evidence and reference searches. See the [M2 lab](M2_LAB.md).
+
+## Implemented M3 investigation
+
+POST an empty JSON object to /api/v1/snapshots/{sid}/findings/{finding}/investigations. GET the same collection for paginated IDs or append /{key} for a scoped report. Each synchronous operation creates a separate investigation.
+
+investigator.py binds the observation to its approved snapshot and passes copied data to provider.py. triage.py defines strict contracts. gateway.py checks requests and issues evidence receipts. The file must match the finding. An OSV finding ID also serves as its package record ID. Only the exact synthetic dummy assignment supports likely_false_positive. Duplicate suggestions require a stored link. Other cases abstain with needs_review. The mock never concludes supported.
+
+The server records suggested, denied, timeout, failed or exhausted outcomes. Only validated submissions create suggestions. Human decisions are separate M4 records.
+
+## M4 to M6
+
+FastAPI serves the compiled React application on the same local origin with hash navigation. Repository, snapshot, job, scanner, audit and investigation IDs come from the current database. The UI queues scans and polls during pending work. Docker execution stays in the trusted consumer.
+
+Under /api/v1, GET and POST snapshots/{sid}/findings/{finding}/reviews read or append human decisions. Bind the latest investigation, compare sequence numbers and preserve prior records. GET snapshots/{sid}/scans/{job}/summary and /report return the selected job's sanitized state. A new investigation requires fresh review. GET evaluation reads the frozen local result artifact independently from user scans.
+
+The held-out scorer uses an isolated database. Only projected observations reach the mock. See [evaluation](EVALUATION.md) and [portfolio](PORTFOLIO.md).

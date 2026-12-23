@@ -5,13 +5,16 @@ import sqlite3
 from pathlib import Path
 from typing import Annotated, Literal
 
-from fastapi import APIRouter, FastAPI, HTTPException, Query, Request
+from fastapi import APIRouter, FastAPI, HTTPException, Query, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
 
+from backend.app import exports, reviews
 from backend.app import snapshots as service
 from backend.app.database import DB, transaction
+from backend.app.investigator import Report, investigate, report
 from backend.app.local import LocalOnly
 from backend.app.retrieval import search
 
@@ -46,6 +49,7 @@ class Snapshot(Ident):
 class Job(Ident):
     state: str
     reason: str | None = None
+    created: str | None = None
 
 
 class Run(Ident):
@@ -120,7 +124,7 @@ def create_app(path: Path = DB) -> FastAPI:
         with transaction(path) as db:
             if (
                 db.execute("SELECT version_num FROM alembic_version").fetchone()[0]
-                != "0001"
+                != "0003"
             ):
                 raise HTTPException(503)
         return {"status": "ok"}
@@ -253,7 +257,71 @@ def create_app(path: Path = DB) -> FastAPI:
                 )
             ]
 
+    history = "/snapshots/{sid}/findings/{finding}/investigations"
+
+    @api.post(history, status_code=201)
+    def start_investigation(sid: Key, finding: Key, body: Strict) -> Report:
+        with transaction(path, True) as db:
+            return investigate(db, sid, finding)
+
+    @api.get(history)
+    def investigations(
+        sid: Key, finding: Key, limit: Limit = 20, offset: Offset = 0
+    ) -> list[Ident]:
+        with transaction(path) as db:
+            service.lookup(
+                db,
+                "SELECT x.id FROM findings x JOIN files f ON f.id=x.file WHERE x.id=? AND f.snapshot=?",
+                (finding, sid),
+            )
+            return [
+                Ident(id=r[0])
+                for r in db.execute(
+                    "SELECT id FROM investigations WHERE finding=? ORDER BY rowid DESC LIMIT ? OFFSET ?",
+                    (finding, limit, offset),
+                )
+            ]
+
+    @api.get(history + "/{key}")
+    def read_investigation(sid: Key, finding: Key, key: Key) -> Report:
+        with transaction(path) as db:
+            return report(db, sid, finding, key)
+
+    review_path = "/snapshots/{sid}/findings/{finding}/reviews"
+
+    @api.get(review_path)
+    def review_history(
+        sid: Key, finding: Key, limit: Limit = 20, offset: Offset = 0
+    ) -> list[reviews.Review]:
+        with transaction(path) as db:
+            return reviews.history(db, sid, finding, limit, offset)
+
+    @api.post(review_path, status_code=201)
+    def review(sid: Key, finding: Key, body: reviews.Decision) -> reviews.Review:
+        with transaction(path, True) as db:
+            return reviews.decide(db, sid, finding, body)
+
+    @api.get("/snapshots/{sid}/scans/{job}/report")
+    def report_download(sid: Key, job: Key, fmt: exports.Format = "json") -> Response:
+        with transaction(path) as db:
+            return exports.export(exports.summary(db, sid, job), fmt)
+
+    @api.get("/snapshots/{sid}/scans/{job}/summary")
+    def overview(sid: Key, job: Key) -> dict:
+        with transaction(path) as db:
+            return exports.summary(db, sid, job)
+
+    @api.get("/evaluation")
+    def evaluation() -> dict:
+        artifact = Path(__file__).resolve().parents[2] / "evaluation" / "results.json"
+        if not artifact.is_file():
+            return {"status": "pending"}
+        return json.loads(artifact.read_text(encoding="utf8"))
+
     app.include_router(api)
+    ui = Path(__file__).resolve().parents[2] / "frontend" / "dist"
+    if (ui / "index.html").is_file():
+        app.mount("/", StaticFiles(directory=ui, html=True), name="ui")
     return app
 
 

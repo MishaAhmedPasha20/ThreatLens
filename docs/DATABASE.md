@@ -53,4 +53,14 @@ Index child keys, queue state/time, severity and review history. Use composite s
 
 Alembic upgrades .threatlens/backend/evidence.sqlite3 transactionally. Repeat upgrades are safe. Downgrade refuses to drop evidence. Repositories use one permitted relative root. Files store single-line synthetic inputs and hashes. An approval seals each snapshot. A partial unique index allows one active job per snapshot. Each job has at most one run per tool. Raw streams are bounded BLOBs and manifests preserve provenance. Triggers require successful runs, stdout and same-snapshot files for findings. Normalized detail is JSON. Duplicate links are scoped to a run. Evidence joins source and raw digest.
 
-Triggers block evidence and audit edits and synchronize FTS5 insertions via stable IDs. The two versioned guidance notes link to the fixture and rule. Later review and investigator tables in the diagram are still proposed.
+Triggers block evidence and audit edits and synchronize FTS5 insertions via stable IDs. The two versioned guidance notes link to the fixture and rule. Investigation history follows in 0002. Human review is planned for M4.
+
+## Revision 0002
+
+Investigations reference one finding. Tool calls are numbered 1 through 8. Each run_evidence receipt records the call, kind, origin and digest of returned data. A composite foreign key binds citations to receipts in that investigation. Suggestions require successful submission and mandatory review. History and the snapshot audit event commit together. Triggers prohibit updates and deletes. A new investigation preserves prior reports. Review storage follows in revision 0003.
+
+## Revision 0003
+
+Reviews require a valid suggestion and a composite investigation/finding reference. The finding and sequence identify a decision. Triggers reject updates, deletes and out-of-order inserts. A write transaction appends a review and its audit event together. The API rejects stale investigations and inconsistent accept or override actions. Exports select only a current decision and preserve severity. Earlier decisions remain accessible through review history.
+
+The evaluation is a versioned artifact under evaluation and uses a disposable database. The proposed evaluation tables are not live application storage.

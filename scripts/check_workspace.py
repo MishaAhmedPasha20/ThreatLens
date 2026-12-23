@@ -10,7 +10,8 @@ DOCS = (
     "AGENTS.md", "PROJECT_CONTEXT.md", "PROGRESS.md", "CHANGELOG.md",
     "README.md", "SECURITY.md", "docs/ARCHITECTURE.md", "docs/DATABASE.md",
     "docs/WINDOWS_SETUP.md", "docs/MILESTONES.md",
-    "docs/M1_LAB.md", "docs/M2_LAB.md",
+    "docs/M1_LAB.md", "docs/M2_LAB.md", "docs/M3_LAB.md",
+    "docs/DASHBOARD.md", "docs/EVALUATION.md", "docs/PORTFOLIO.md",
 )
 
 
@@ -38,6 +39,7 @@ def main() -> None:
         ".env.example", "fixtures/labels/cases.json", "fixtures/curated/demo.sarif",
         "evaluation/curated/demo.sarif", "evaluation/held-out/labels.json",
         "backend/app/main.py", "frontend/src/main.tsx",
+        "docs/demo/example.sarif", "evaluation/results.json", "frontend/package-lock.json",
     )
     for path in private + public:
         status = subprocess.run(
