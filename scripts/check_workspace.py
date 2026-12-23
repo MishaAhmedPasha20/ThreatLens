@@ -10,6 +10,7 @@ DOCS = (
     "AGENTS.md", "PROJECT_CONTEXT.md", "PROGRESS.md", "CHANGELOG.md",
     "README.md", "SECURITY.md", "docs/ARCHITECTURE.md", "docs/DATABASE.md",
     "docs/WINDOWS_SETUP.md", "docs/MILESTONES.md",
+    "docs/M1_LAB.md", "docs/M2_LAB.md",
 )
 
 
@@ -29,6 +30,7 @@ def main() -> None:
     private = (
         ".env", ".env.local", "backend/.venv/bin/python", "frontend/node_modules/a",
         ".threatlens/input.py", "snapshots/source.py", "results.sarif",
+        ".threatlens/backend/evidence.sqlite3", ".threatlens/backend/attempts/run/stdout",
         "scan-results/run.json", "local.sqlite3-wal", "private.key", "logs/a.log",
         "fixtures/curated/.env", "evaluation/curated/private.pem",
     )

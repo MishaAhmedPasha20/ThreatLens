@@ -17,3 +17,7 @@ Read this file, PROJECT_CONTEXT.md, PROGRESS.md, recent CHANGELOG.md and relevan
 ## M1 review gate
 
 Use the validation and offline integration commands in README.md. Never repin changed fixtures, rules or cache content merely to make a check pass. Treat generated evidence as private. M2 requires explicit owner approval.
+
+## M2 review gate
+
+M2 was approved after M1 commit 8f9ace6. Follow docs/M2_LAB.md with fresh test storage. Keep the synthetic scope. Tell the owner when a commit is ready. Wait for explicit M3 approval.

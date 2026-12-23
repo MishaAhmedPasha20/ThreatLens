@@ -35,3 +35,10 @@ Approved registry downloads completed. scripts/check_images.py pins the resolved
 - Added a fixed synthetic launcher, local Semgrep marker, read-only OSV cache, bounded evidence capture and independent run records.
 - Added strict scoped adapters, stable snapshot fingerprints and non-destructive duplicate links.
 - Verified two runs with identical normalized results, 50 tests and live timeout cleanup. One dummy marker and zero fictional package advisory matches.
+
+### 2026-12-23 - M2 backend and retrieval
+
+- Added the M1 study lab and M2 local API demonstration.
+- Added transactional Alembic migration, sealed synthetic approvals, recoverable queue and separate worker command.
+- Preserved raw streams and scoped evidence, indexed excerpt and guidance text, and tested FastAPI restrictions.
+- Verified 66 tests and an end-to-end disposable offline scan. No new dependencies.

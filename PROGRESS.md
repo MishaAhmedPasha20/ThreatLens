@@ -8,7 +8,7 @@
 ## Development workflow
 
 Review the full staged diff before each commit. Check for credentials, API keys, confidential source snapshots, and sensitive scan results, including in files that Git already tracks. Use descriptive commit messages and recommend commits at meaningful milestones. Update both project logs for important changes. Preserve history and obtain explicit approval before pushing.
-s
+
 ## Milestone 0 - planning and initialization
 
 - [x] Inspect existing files, main history and origin without contacting GitHub.
@@ -16,8 +16,8 @@ s
 - [x] Document requirements, architecture, database, risks and acceptance gates.
 - [x] Verify documentation links and Git exclusions.
 - [x] Owner approved continuation after M0.
-- [x] M1 - Scanner baseline implemented, owner review pending
-- [ ] M2 - Backend and retrieval
+- [x] M1 - Scanner baseline committed at 8f9ace6
+- [x] M2 - Backend and retrieval implemented, owner review pending
 - [ ] M3 - Investigator
 - [ ] M4 - UI and review
 - [ ] M5 - Evaluation and hardening
@@ -58,3 +58,11 @@ Verified raw sizes, SHA-256 and normalization replay for both runs. Live BusyBox
 
 Next review this uncommitted baseline with the owner. Wait for explicit M2 approval before starting database migrations and foreign key tests. Remaining limits include a single marker rule, no positive live advisory, trusted local host and no arbitrary project ingestion.
 Final checks passed for 10 documents and links, 20 Git paths, SQLite FTS5, pip check and git diff --check with Windows line-ending warnings. No staged files.
+
+## 2026-12-23 - M2 backend ready for review
+
+Owner approved M2 following M1 commit 8f9ace6. Added [M1 study and testing](docs/M1_LAB.md) and [M2 backend lab](docs/M2_LAB.md). Implemented Alembic 0001, SQLite constraints and FTS, synthetic registration, approval, queue, worker recovery, raw storage, scoped evidence, curated references and loopback FastAPI. Existing pins were used without downloads.
+
+The sandbox blocked the asyncio socket pair. Default temporary directory permissions caused 23 setup errors. Reran in the authorized owner context with a fresh ignored test directory. All 66 tests passed including a real Windows junction rejection. Starlette warns about the pinned httpx TestClient integration. Disposable integration verified Semgrep 1, OSV 0, raw reference and top-ranked marker excerpt. Local Uvicorn returned 200, 201 and 422 for health, registration and invalid path and was shut down. No persistent user database was initialized. Only synthetic input was tested. Ruff, pip check, 12 documents, 22 Git paths, FTS5 and diff checks passed.
+
+Next review and commit M2 if accepted. Wait for explicit M3 approval before implementing the deterministic mock investigator and scoped tool policy. No M3 code, staging, commits or pushes in this step.

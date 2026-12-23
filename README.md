@@ -2,7 +2,7 @@
 
 Security reviewers often have to reconstruct why a scanner flagged a line or package. ThreatLens aims to keep the original observation, supporting and conflicting evidence, a suggested response and the reviewer’s decision together.
 
-**Milestone 1 • offline synthetic scanner baseline.** The repository includes [19 synthetic development cases](fixtures/README.md), fixture tests and a local workspace check. The scanner CLI is available. The API, UI and evaluation remain planned.
+**Milestone 2 - local backend and retrieval.** The repository includes [19 synthetic development cases](fixtures/README.md), fixture tests and a local workspace check. The CLI and API are available. The UI and evaluation remain planned.
 
 ## Proposed workflow
 
@@ -29,7 +29,7 @@ python -I scripts/check_workspace.py
 git status --short --branch
 ```
 
-No dependency installation or configuration is needed for this check. See [Windows setup](docs/WINDOWS_SETUP.md) for prerequisites, Docker diagnostics and future environment setup. There are no server or UI start commands yet.
+No dependency installation or configuration is needed for this check. See [Windows setup](docs/WINDOWS_SETUP.md) for prerequisites, Docker diagnostics and future environment setup. See the M2 lab below for server commands.
 
 ## Planned stack and roadmap
 
@@ -74,3 +74,11 @@ python -I scripts/check_worker.py
 The CLI accepts no project paths. It prints a run ID and each tool's status, exit code and observation count. Any incomplete tool makes the overall command fail. Inspect ignored .threatlens/runs/<run-id>/<tool>/ for run.json, captured stdout and stderr, and findings.json on success. Do not commit these files.
 
 On the approved fixtures one local rule matched the dummy marker once in 17 Python excerpts. OSV recognized both fictional package versions and returned zero advisories. This narrow check measures pipeline behavior only. See [worker design](docs/ARCHITECTURE.md) and [security limits](SECURITY.md).
+
+## M2 backend and retrieval
+
+Start with the [M1 test and study guide](docs/M1_LAB.md). The [M2 lab](docs/M2_LAB.md) covers migrations, loopback serving, approvals, scans, evidence and search. Run the disposable end-to-end test with cached resources:
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.check_backend
+```

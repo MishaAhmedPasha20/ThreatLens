@@ -39,3 +39,9 @@ Version probes are separate from scanner execution. The archive verifier checks 
 Only the pinned synthetic fixtures are supported. No arbitrary source path, target dependency installation, dynamic command, model access, shell or image pull. Workers use desktop-linux, UID/GID 65534, no network except loopback, dropped capabilities, no privilege escalation, read-only root and binds, no daemon socket, one CPU, 1 GiB memory with no extra swap, 64 PIDs and 64 MiB noexec scratch. Docker logging is disabled. Each stream retains at most its first 1 MiB. Overflow fails the attempt. The 120-second deadline covers Docker execution. Timeout triggers forced removal by unique name. Check container.txt if cleanup fails.
 
 Native Windows Python 3.14 creates new run directories with mode 0700. The observed ACL permits the owner, administrators and SYSTEM. Evidence hashes allow local checks but do not prevent a privileged user altering records. Keep synthetic runs private until owner-directed cleanup. No confidential inputs are supported. Tests exercise loopback-only isolation without contacting an external endpoint. Docker Desktop, the host, local checkout and pinned tools remain trusted.
+
+## M2 backend
+
+Bind only to 127.0.0.1:8000 with proxy headers and access logs disabled. Require a loopback peer, exact Host, absent or same-origin Origin and JSON POST. Limit bodies to 4096 bytes and query strings to 1024 bytes. Local clients are unauthenticated and can assert approvals. Do not publish or tunnel this service.
+
+Only the bundled synthetic root is accepted. Reparse checks, link count, identity and pinned digests supplement a trusted checkout. Keep the database, OS lock and attempt files private. The API and consumer run separately under a trusted local account without OS privilege separation. Interrupted attempts may leave evidence files. Keep them until owner-directed cleanup.

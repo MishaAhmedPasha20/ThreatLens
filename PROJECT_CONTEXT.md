@@ -1,10 +1,10 @@
 # ThreatLens handoff
 
-**2026-12-23 - M1 baseline implemented, awaiting review.** Local single-user application security triage for developers, AppSec, DevSecOps, analysts, students and authorized reviewers. Preserve the distinction between a scanner observation, an evidence-backed suggestion and a human decision. Never infer exploitability from an alert. Operating system and network scanning are out of scope.
+**2026-12-23 - M2 backend implemented, awaiting review.** Local single-user application security triage for developers, AppSec, DevSecOps, analysts, students and authorized reviewers. Preserve the distinction between a scanner observation, an evidence-backed suggestion and a human decision. Never infer exploitability from an alert. Operating system and network scanning are out of scope.
 
 ## Implementation inventory
 
-Initial main commit 2924489. Local origin targets the intended GitHub repository and main tracks origin/main. Remote visibility was not queried. Keep private. M0 and the M1 prerequisite checks are committed at 5348c76. Remaining M1 changes are local. scripts/check_workspace.py checks initialization and backend/tests/test_fixtures.py validates 19 inert synthetic cases in fixtures/development/cases.json. The workspace check verifies local documentation, Git exclusions and FTS5. No API, migrations, providers or evaluation results exist.
+Initial main commit 2924489. Local origin targets the intended GitHub repository and main tracks origin/main. Remote visibility was not queried. Keep private. M0 and the M1 prerequisite checks are committed at 5348c76. M1 is committed at 8f9ace6. M2 is local. scripts/check_workspace.py checks initialization and backend/tests/test_fixtures.py validates 19 inert synthetic cases in fixtures/development/cases.json. The workspace check verifies local documentation, Git exclusions and FTS5. See the M2 handoff below. No investigator providers or evaluation results exist.
 
 [Windows setup](docs/WINDOWS_SETUP.md) records tool versions, commands and blockers. Python 3.12 is preferred but absent from launcher inventory. Native 3.14.7 passed an in-memory FTS5 query. Native Python 3.14.7 .venv created. See backend/requirements-windows-py314.txt for exact installed versions including pytest, Ruff and future backend packages. Compatibility with 3.12 remains untested. Recheck after interpreter selection. Docker execution verified below. No known application bugs can be assessed yet.
 
@@ -42,3 +42,11 @@ Verified raw sizes, SHA-256 and normalization replay for both runs. Live BusyBox
 
 Next review this uncommitted baseline with the owner. Wait for explicit M2 approval before starting database migrations and foreign key tests. Remaining limits include a single marker rule, no positive live advisory, trusted local host and no arbitrary project ingestion.
 Final checks passed for 10 documents and links, 20 Git paths, SQLite FTS5, pip check and git diff --check with Windows line-ending warnings. No staged files.
+
+## 2026-12-23 - M2 backend ready for review
+
+Owner approved M2 following M1 commit 8f9ace6. Added [M1 study and testing](docs/M1_LAB.md) and [M2 backend lab](docs/M2_LAB.md). Implemented Alembic 0001, SQLite constraints and FTS, synthetic registration, approval, queue, worker recovery, raw storage, scoped evidence, curated references and loopback FastAPI. Existing pins were used without downloads.
+
+The sandbox blocked the asyncio socket pair. Default temporary directory permissions caused 23 setup errors. Reran in the authorized owner context with a fresh ignored test directory. All 66 tests passed including a real Windows junction rejection. Starlette warns about the pinned httpx TestClient integration. Disposable integration verified Semgrep 1, OSV 0, raw reference and top-ranked marker excerpt. Local Uvicorn returned 200, 201 and 422 for health, registration and invalid path and was shut down. No persistent user database was initialized. Only synthetic input was tested. Ruff, pip check, 12 documents, 22 Git paths, FTS5 and diff checks passed.
+
+Next review and commit M2 if accepted. Wait for explicit M3 approval before implementing the deterministic mock investigator and scoped tool policy. No M3 code, staging, commits or pushes in this step.

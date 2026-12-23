@@ -1,6 +1,6 @@
-# Proposed relational design
+# Relational design
 
-No tables or migrations exist yet. Each entity has an opaque primary key and UTC creation time. Each relationship below implies a foreign key. Enable SQLite foreign keys on every connection. Restrict destructive cascades on evidence and history.
+The diagram extends the M2 subset described below. Each relationship below implies a foreign key. Enable SQLite foreign keys on every connection. Restrict destructive cascades on evidence and history.
 
 ```mermaid
 erDiagram
@@ -48,3 +48,9 @@ erDiagram
 | Audit and evaluation | Actor, event, subject, outcome and time. Dataset revision, configuration, case label, prediction, errors and timing. Unique case per run and comparison arm. |
 
 Index child keys, queue state/time, severity and review history. Use composite scope keys where a link could cross snapshots. Commit state transitions and audit events together. Keep FTS rows synchronized with their authoritative records. Test Alembic upgrades, rollback on invalid links, restart behavior and index consistency.
+
+## Revision 0001
+
+Alembic upgrades .threatlens/backend/evidence.sqlite3 transactionally. Repeat upgrades are safe. Downgrade refuses to drop evidence. Repositories use one permitted relative root. Files store single-line synthetic inputs and hashes. An approval seals each snapshot. A partial unique index allows one active job per snapshot. Each job has at most one run per tool. Raw streams are bounded BLOBs and manifests preserve provenance. Triggers require successful runs, stdout and same-snapshot files for findings. Normalized detail is JSON. Duplicate links are scoped to a run. Evidence joins source and raw digest.
+
+Triggers block evidence and audit edits and synchronize FTS5 insertions via stable IDs. The two versioned guidance notes link to the fixture and rule. Later review and investigator tables in the diagram are still proposed.

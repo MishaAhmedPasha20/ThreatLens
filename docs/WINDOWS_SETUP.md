@@ -60,3 +60,7 @@ Use the exact repository@sha256 references in scripts/check_images.py after appr
 ## M1 execution
 
 Follow the [root instructions](../README.md) using native Python 3.14 and Docker Desktop with desktop-linux. Use a workspace path without commas for Docker bind syntax. Existing paths with spaces were tested. The sandbox can deny Docker access or private run reads. Use an authorized local owner session. Keep the ACL intact. No automatic cache refresh or native fallback is available.
+
+## Backend verification
+
+Use a regular owner PowerShell session with the [M1 lab](M1_LAB.md) and [M2 lab](M2_LAB.md). The sandbox blocked the asyncio socket pair used by FastAPI TestClient. A fresh ignored pytest base directory avoided ACL conflicts. Starlette warns about the pinned httpx integration. Review replacement dependencies before changing pins.

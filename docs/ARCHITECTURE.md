@@ -1,6 +1,6 @@
 # Architecture and decisions
 
-Only the synthetic worker flow is implemented. The local user controls approval. A code comment, scanner message or AI response has no authority to change policy.
+The synthetic workers and M2 backend are implemented. The local user controls approval. A code comment, scanner message or AI response has no authority to change policy.
 
 ## Data flow and trust boundaries
 
@@ -91,3 +91,11 @@ backend/app/baseline.py checks LF-normalized fixture and rule hashes, stages onl
 backend/app/normalize.py requires complete input paths, expected versions or package identities and compatible exit codes. OSV must log loading the pinned database. JSON rejects duplicate keys, nonfinite numbers and unexpected shapes. At most 256 top-level results are accepted. Separate raw streams preserve scanner details. Each manifest includes UTC times, file hashes, image, command arguments, configuration digest, exit when available and evidence lengths and hashes.
 
 Fingerprint v1 hashes canonical JSON containing the fixture digest, tool and relative path with rule and span or advisory, ecosystem, package and version. Severity is excluded. Exact canonical equality within a tool attempt links duplicate_of to the first zero-based index. Every observation remains available. Cross-run persistence remains future work.
+
+## Implemented M2 boundaries
+
+api.py exposes /api/v1 and local.py checks the peer, host, origin and request size. snapshots.py accepts one root, checks file identity and hashes, and projects 19 label-free inputs. Approval binds the verified snapshot. Queueing and execution repeat integrity checks.
+
+database.py uses SQLAlchemy for Alembic upgrades and parameterized sqlite3 transactions at runtime. retrieval.py quotes literal FTS phrases and joins hits by stable IDs. jobs.py holds an OS lock while claiming and processing one job. A fresh consumer marks abandoned running jobs incomplete with reason interrupted. Retry creates a new job. Only the consumer launches M1 workers. It checks input and stream hashes and replays normalization before committing each run independently.
+
+The API supports scoped snapshot, job, finding and audit pagination, tool and severity filters, and bounded evidence and reference searches. See the [M2 lab](M2_LAB.md).
