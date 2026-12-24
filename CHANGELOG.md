@@ -92,3 +92,7 @@ The owner approved the free research runtime and model only. Next verify the ext
 - Installed clean Windows dependencies and verified 123 backend and three frontend tests, startup, scanner isolation, desktop and mobile review and exports. Retained prior evaluation evidence. Hosted CI and non-Windows support remain unverified.
 
 A separate clean-install scan with local Qwen produced a suggestion in 47.253 seconds. No review was added, the case remained unresolved and all four exports identified Ollama without the synthetic source marker.
+
+## 2026-12-24 - Workflow parsing fix
+
+The owner pushed 2acf10d and reported failed Actions runs for b401aa7 and 2acf10d. Both use the same workflow blob. The local YAML parser rejected line 22 because the final colon in the pip option precedes whitespace. Quoting the complete command fixed parsing without changing pip arguments. The original failed the negative check. The corrected workflow, local offline pip dry run and pip check passed. Hosted logs were not inspected. Next the owner must push the fix and check the new Windows run before publication.

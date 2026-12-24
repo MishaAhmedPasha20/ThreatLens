@@ -1,8 +1,12 @@
 # ThreatLens handoff
 
+## 2026-12-24 - Workflow parsing fix
+
+The owner pushed 2acf10d and reported failed Actions runs for b401aa7 and 2acf10d. Both use the same workflow blob. The local YAML parser rejected line 22 because the final colon in the pip option precedes whitespace. Quoting the complete command fixed parsing without changing pip arguments. The original failed the negative check. The corrected workflow, local offline pip dry run and pip check passed. Hosted logs were not inspected. Next the owner must push the fix and check the new Windows run before publication.
+
 ## RC2 handoff - 2026-12-24
 
-Current source candidate v0.1.0-rc.2, based on b401aa7. This supersedes earlier checkpoints. No commit, tag, push, additional model download or publication. Preserve the original databases and mock dashboard artifact.
+Current source candidate v0.1.0-rc.2, based on b401aa7. This supersedes earlier checkpoints. At that checkpoint no commit, tag, push, additional model download or publication had been made. Preserve the original databases and mock dashboard artifact.
 
 RC1 used a four-second HTTP timeout and five-second run limit. Warm prefill alone took 5.78 seconds. RC2 obtains two scoped receipts through the gateway and requests one structured submission. The 30-second setting timed out twice. Both fresh development cases passed at 60 and 120 seconds. The shortest passing limit, 60 seconds, was selected before the frozen evaluation.
 
