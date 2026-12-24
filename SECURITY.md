@@ -46,9 +46,11 @@ Bind only to 127.0.0.1:8000 with proxy headers and access logs disabled. Require
 
 Only the bundled synthetic root is accepted. Reparse checks, link count, identity and pinned digests supplement a trusted checkout. Keep the database, OS lock and attempt files private. The API and consumer run separately under a trusted local account without OS privilege separation. Interrupted attempts may leave evidence files. Keep them until owner-directed cleanup.
 
-## M3 mock boundary
+## M3 provider boundary
 
-Only the trusted deterministic mock runs. Its tool interface offers no shell, filesystem, database handle, network client or provider selection. This Python interface cannot sandbox arbitrary provider code. Evidence is untrusted. The provider receives no labels. Eight calls include submission. Denials end the run. A five-second monotonic deadline bounds provider waiting and is checked around tools. Late replies cannot dispatch tools. Running threads and SQLite queries are not forcibly terminated.
+The deterministic mock is the default. An optional Ollama client sends only the scoped finding and evidence history to a numeric loopback address on port 11434. It has bounded request/response sizes and an HTTP timeout of 30, 60 (default) or 120 seconds. Its JSON output remains an untrusted tool request and must pass the same gateway allowlist, scope and citation checks. It receives no labels and has no shell, filesystem, database handle or direct network tool. The provider client is not an OS sandbox. A locally running Ollama model may itself consume significant CPU, memory and disk; the API worker's overall investigation deadline cannot forcibly stop an underlying model generation that is still running.
+
+Eight calls include submission. Denials end the run. A monotonic deadline (five seconds for mock, the configured timeout for the entire Ollama run) bounds provider waiting and is checked around tools. Late replies cannot dispatch tools. Running threads and SQLite queries are not forcibly terminated. Model installation and model downloads require owner approval. See the [local measurements](docs/EVALUATION.md).
 
 Limit serialized arguments to 4096 bytes and returned data to 2048 bytes per item and 8192 bytes total. Only line 1 of the attached single-line file is available. Searches return up to three curated notes. Cite the returned finding and corresponding source or package data. Reject repeated, unknown and cross-run tokens. Citation validity cannot prove the conclusion. Log tool names and outcomes without arguments or exception text. Require independent human review. No automatic closure or hosted calls.
 
@@ -57,3 +59,11 @@ Limit serialized arguments to 4096 bytes and returned data to 2048 bytes per ite
 The compiled frontend is served locally under the API origin. Never expose Vite, the API or the worker publicly. Text rendering uses React escaping. Report fields are allowlisted. HTML escapes content and disables active resources. Markdown uses an indented literal block. Downloads exclude raw streams, source excerpts, identity and free-form notes. Never enter secrets in review notes. The local reviewer label is unauthenticated. Reviews append history and cannot lower the original scanner severity.
 
 Only synthetic demo artifacts in docs/demo are intended for review. The named example.sarif exception does not allow arbitrary SARIF files. The demo uses a disposable database and scripted reviewer inputs. No actual credentials are required. The holdout is separate from the development fixture. Automated workflow checks do not launch scanners or publish data.
+
+## Release controls
+
+Keep Ollama local, with cloud features disabled on the trusted server. Client requests reject cloud-named models, proxies and redirects. A local address alone cannot guarantee the behavior of a separately managed daemon. See the [Ollama FAQ](https://docs.ollama.com/faq) for OLLAMA_NO_CLOUD. Never ship the runtime directory, downloads, SQLite files, local model results or unreviewed screenshots. Only reviewed synthetic examples belong in docs/demo.
+
+A timeout never counts as a human decision or a valid abstention. The initial RC1 CPU evaluation produced only timeouts. Keep the default mock for demonstrations. Preserve [third-party notices](docs/DEPENDENCIES.md) separately from the MIT grant.
+
+Ollama performs one bounded inference after two deterministic gateway lookups. The adapter rejects any model tool other than submit_triage. The gateway still validates the full submission, receipt scope, uniqueness, required evidence kinds and mandatory human review. Timeout configuration is server-side. Long investigations hold a SQLite writer transaction and can delay other writes. Use the shortest validated deadline and avoid concurrent writes.

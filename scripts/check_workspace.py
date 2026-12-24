@@ -3,7 +3,9 @@
 import re
 import sqlite3
 import subprocess
+from contextlib import ExitStack
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = (
@@ -11,7 +13,7 @@ DOCS = (
     "README.md", "SECURITY.md", "docs/ARCHITECTURE.md", "docs/DATABASE.md",
     "docs/WINDOWS_SETUP.md", "docs/MILESTONES.md",
     "docs/M1_LAB.md", "docs/M2_LAB.md", "docs/M3_LAB.md",
-    "docs/DASHBOARD.md", "docs/EVALUATION.md", "docs/PORTFOLIO.md",
+    "docs/DASHBOARD.md", "docs/EVALUATION.md", "docs/PORTFOLIO.md", "RELEASE_NOTES.md", "docs/DEPENDENCIES.md",
 )
 
 
@@ -41,12 +43,19 @@ def main() -> None:
         "backend/app/main.py", "frontend/src/main.tsx",
         "docs/demo/example.sarif", "evaluation/results.json", "frontend/package-lock.json",
     )
-    for path in private + public:
-        status = subprocess.run(
-            ["git", "check-ignore", "--no-index", "--quiet", "--", path], check=False, cwd=ROOT,
-        ).returncode
-        if status != (0 if path in private else 1):
-            raise RuntimeError(f"Unexpected Git ignore result for {path}: {status}")
+    # GitHub source archives omit .git. Test the shipped rules in isolation.
+    with ExitStack() as stack:
+        worktree = ROOT
+        if not (ROOT / ".git").exists():
+            worktree = Path(stack.enter_context(TemporaryDirectory()))
+            (worktree / ".gitignore").write_bytes((ROOT / ".gitignore").read_bytes())
+            subprocess.run(["git", "init", "--quiet"], cwd=worktree, check=True)
+        for path in private + public:
+            status = subprocess.run(
+                ["git", "check-ignore", "--no-index", "--quiet", "--", path], check=False, cwd=worktree,
+            ).returncode
+            if status != (0 if path in private else 1):
+                raise RuntimeError(f"Unexpected Git ignore result for {path}: {status}")
     print(f"Checked {len(private) + len(public)} Git paths")
 
     db = sqlite3.connect(":memory:")

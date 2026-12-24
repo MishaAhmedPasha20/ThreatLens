@@ -18,7 +18,7 @@ def summary(db: Connection, sid: str, job: str) -> dict:
         "state"
     ]
     rows = db.execute(
-        """SELECT x.id,f.path,r.tool,x.detail,s.disposition suggestion,
+        """SELECT x.id,f.path,r.tool,x.detail,i.provider,s.disposition suggestion,
     v.disposition decision,v.priority,v.action FROM findings x JOIN runs r ON r.id=x.run JOIN files f ON f.id=x.file
     LEFT JOIN investigations i ON i.rowid=(SELECT max(rowid) FROM investigations WHERE finding=x.id)
     LEFT JOIN suggestions s ON s.investigation=i.id
@@ -43,7 +43,9 @@ def summary(db: Connection, sid: str, job: str) -> dict:
                 "path": path,
                 "tool": row["tool"],
                 "severity": severity,
-                "mock": row["suggestion"],
+                "provider": row["provider"],
+                "suggestion": row["suggestion"],
+                "mock": row["suggestion"] if row["provider"] == "mock" else None,
                 "decision": row["decision"],
                 "priority": row["priority"],
                 "action": row["action"],

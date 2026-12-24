@@ -101,7 +101,7 @@ export default function Review({
             <section>
               <div className="between">
                 <h2>
-                  <Sparkles /> Mock investigation
+                  <Sparkles /> {investigation ? investigation.provider + " / " + investigation.model : "Investigation"}
                 </h2>
                 <button
                   disabled={busy}
@@ -112,7 +112,7 @@ export default function Review({
               </div>
               {!investigation ? (
                 <p>
-                  Inspect the observation and request a mock suggestion. Human
+                  Inspect the observation and request a suggestion. Human
                   review is required.
                 </p>
               ) : (

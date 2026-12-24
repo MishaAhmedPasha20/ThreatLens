@@ -63,3 +63,32 @@ Approved registry downloads completed. scripts/check_images.py pins the resolved
 
 - Added a Windows GitHub Actions workflow, synthetic examples, screenshots, interview notes and release checklist.
 - Verified 97 Python tests and three frontend tests locally. Hosted CI remains pending.
+
+### 2026-12-23 - Release preparation resumed
+
+- Added migration 0004 for the optional Ollama provider, preserving populated investigation and human review history.
+- Fixed the SQLite trigger and foreign-key behavior found by fresh and existing-database migration tests.
+- Verified 2 focused migration tests, 29 investigator/review tests and 98 Python tests. Ollama model accuracy, hosted Actions and Linux/macOS compatibility remain unverified.
+
+## 2026-12-24 - Local v0.1.0-rc.1 verification
+
+At b401aa7, the 0004 upgrade passed fresh, snapshot, populated 0003 and invalid-orphan rollback tests using temporary databases. Compared saved records and schema guards. SQLite validated a dangling trigger and deferred parent references during the earlier rebuild. A separate full-suite stall was traced to Windows asyncio socketpair creation. Owner-session sockets and a unique ignored pytest base resolved test execution. Corrected the oversized-response message while keeping the limit and assertion.
+
+112 backend tests passed with a Starlette TestClient deprecation warning. Three Vitest tests, ESLint, TypeScript/Vite, dependency consistency and the mock benchmark passed. Mock results reproduced 144 valid citations across 48 cases. Docker isolation and timeout cleanup passed. The offline run returned Semgrep 1 and OSV 0. Chrome verified desktop and mobile review, accept, override and four reports. Refreshed the synthetic screenshots and examples. The evaluation dashboard remains mock-only.
+
+The owner approved the free research runtime and model only. Next verify the extracted source candidate and local model. Hosted CI, clean dependency installation, project licensing and Linux/macOS execution remain unverified. No commit, push, tag or publication.
+
+### 2026-12-24 - Candidate review
+
+- Applied the owner-approved MIT license and inventoried dependency and scanner terms separately.
+- Fixed source ZIP ignore checks and documented the missing private pytest parent. PowerShell startup passed with existing dependencies.
+- Distinguished HTTP timeouts from other failures. The final local suite passed 113 tests.
+- Installed Ollama 0.40.25 and evaluated Qwen 3B locally. All 48 investigations timed out. No accuracy claim or publication.
+
+### 2026-12-24 - v0.1.0-rc.2
+
+- Profiled CPU-only inference. Replaced repeated model lookups with scoped gateway requests and one constrained submission. Added 30, 60 and 120 second options. The mock deadline stays at five seconds.
+- Selected 60 seconds on two fresh synthetic cases. The frozen rerun completed with 0/48 timeouts, 48 deferrals, 96 valid citations and six severe misses. Decision coverage remained zero.
+- Installed clean Windows dependencies and verified 123 backend and three frontend tests, startup, scanner isolation, desktop and mobile review and exports. Retained prior evaluation evidence. Hosted CI and non-Windows support remain unverified.
+
+A separate clean-install scan with local Qwen produced a suggestion in 47.253 seconds. No review was added, the case remained unresolved and all four exports identified Ollama without the synthetic source marker.

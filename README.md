@@ -4,6 +4,8 @@ Security reviewers often have to reconstruct why a scanner flagged a line or pac
 
 **Local dashboard, review and evaluation.** The repository includes [19 synthetic development cases](fixtures/README.md), fixture tests and a local workspace check. Use the [dashboard guide](docs/DASHBOARD.md) to build the UI, migrate SQLite and start the local server.
 
+**Release limitation.** The default mock workflow passed on Windows. The optional local Qwen 3B provider returned 48 validated suggestions with zero timeouts at the 60-second setting. All 48 deferred to a reviewer. Binary decision coverage was 0/32, including six severe misses. See [measured results](docs/EVALUATION.md).
+
 ## Workflow
 
 ```mermaid
@@ -20,22 +22,32 @@ flowchart LR
 
 For example, a reviewer could inspect a reported package version, check the advisory evidence and request more information if the resolved version is missing. A reviewer could override the suggestion without changing the scanner record.
 
-## Windows quick start
+## Local installation and startup
 
-Open the repository root in PowerShell with native Python and Git available.
+[v0.1.0-rc.2 release notes](RELEASE_NOTES.md) | [Demo and screenshots](docs/PORTFOLIO.md) | [Dependency inventory](docs/DEPENDENCIES.md)
+
+Extract the GitHub source ZIP to a private folder. Windows requires Python 3.14, Git, Node 24 with npm and Docker Desktop running Linux containers. First provision the pinned images and approved offline PyPI archive described in [Windows setup](docs/WINDOWS_SETUP.md). Setup installs dependencies and checks existing scanner resources. Stop the API and worker and back up any existing database before startup.
 
 ```powershell
-python -I scripts/check_workspace.py
-git status --short --branch
+.\scripts\setup.ps1
+.\scripts\start.ps1 -NoBrowser
 ```
 
-No dependency installation or configuration is needed for this check. See [Windows setup](docs/WINDOWS_SETUP.md) for prerequisites, Docker diagnostics and future environment setup. See the M2 lab below for server commands.
+Open http://127.0.0.1:8000 after startup. Follow the [dashboard guide](docs/DASHBOARD.md) to approve the synthetic snapshot. For each queued job run `.\.venv\Scripts\python.exe -m backend.app.jobs` in a second terminal. Only the trusted launcher runs scanners. Stop the server with Ctrl+C.
+
+| Platform | Evidence |
+| --- | --- |
+| Windows with Docker Desktop and WSL 2 | Clean Python and npm setup, startup, isolated scans, review and exports verified using pre-provisioned scanner resources |
+| Linux | Untested setup.sh and start.sh, no verified scanner support |
+| macOS | Untested setup.sh and start.sh, no verified scanner support |
+
+![Synthetic dashboard overview](docs/demo/overview.png)
 
 ## Components
 
-1. Isolated Semgrep and OSV-Scanner workers on Linux containers.
+1. Isolated Semgrep and OSV-Scanner workers on Linux containers. Windows Docker Desktop/WSL 2 is tested. Linux and macOS are not tested.
 2. FastAPI, Pydantic, Uvicorn, SQLAlchemy, Alembic and SQLite FTS5 for local evidence.
-3. Deterministic mock investigations first. Optional Ollama and hosted OpenAI later. The [example settings](.env.example) are inactive. No paid API is required for the baseline.
+3. Deterministic mock investigations by default. See the [optional local Ollama protocol and results](docs/EVALUATION.md). The [example settings](.env.example) are inactive. No paid API is required or implemented.
 4. React, TypeScript, Vite, Tailwind, React Router and Recharts for review and exports.
 5. Compare scanner-only and assisted decisions on the same held-out synthetic cases. Measure missed severe findings, citation validity, abstention and unauthorized actions. See [criteria](docs/MILESTONES.md).
 6. CI, demonstration, screenshots and release review.
@@ -52,7 +64,7 @@ From the root with the existing Windows virtual environment:
 .\.venv\Scripts\python.exe -m pip check
 ```
 
-For a new Windows environment with Python 3.14, use python -m venv .venv then .\.venv\Scripts\python.exe -m pip install -r backend/requirements-windows-py314.txt after approving downloads. These pins capture the local environment, including future backend dependencies. With the approved BusyBox digest cached on desktop-linux, run python -I scripts/check_worker.py for the offline isolation smoke test. See Windows setup for observed limits.
+For a new Windows environment with Python 3.14, run `scripts/setup.ps1` after reviewing its dependency and frontend downloads. The pinned requirements files record the Python environment. With the approved BusyBox digest cached on desktop-linux, setup checks the offline worker resources. See Windows setup for tested platforms and observed limits.
 
 ## M1 offline prerequisites
 
@@ -96,3 +108,7 @@ Follow the [M3 lab](docs/M3_LAB.md) to upgrade and inspect a report. The disposa
 ![Synthetic desktop dashboard](docs/demo/overview.png)
 
 The mock abstained on every held-out binary case. The dashboard is a demonstration of evidence handling and review controls. Do not use this prototype for production decisions.
+
+## License
+
+Copyright (c) 2026 Misha Ahmed Pasha. Original ThreatLens code is available under the [MIT License](LICENSE). Dependencies, scanners, advisory data and optional model weights retain their [separate licenses and notices](docs/DEPENDENCIES.md).

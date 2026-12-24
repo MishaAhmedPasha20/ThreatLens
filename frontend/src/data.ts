@@ -20,7 +20,7 @@ export type Item = {
   priority: string | null;
   action: string | null;
   unresolved: boolean;
-  mock: string | null;
+  suggestion: string | null;
 };
 export type Suggestion = {
   priority: string;
@@ -31,6 +31,8 @@ export type Suggestion = {
   evidence_ids: string[];
 };
 export type Report = {
+  provider: "mock" | "ollama";
+  model: string;
   id: string;
   state: string;
   suggestion: Suggestion | null;
@@ -111,7 +113,7 @@ export function filtered(
             : scope === "reviewed"
               ? !!x.decision
               : scope === x.tool)) &&
-        [x.path, x.severity, x.tool, x.decision, x.mock]
+        [x.path, x.severity, x.tool, x.decision, x.suggestion]
           .join(" ")
           .toLowerCase()
           .includes(term.trim().toLowerCase()),

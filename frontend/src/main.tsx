@@ -284,7 +284,7 @@ function App() {
                 "Source file",
                 "Severity",
                 "Scanner",
-                "Mock triage",
+                "Triage",
                 "Review",
                 "",
               ].map((x) => (
@@ -307,7 +307,7 @@ function App() {
                   <span className={"badge " + x.severity}>{x.severity}</span>
                 </td>
                 <td>{x.tool === "osv" ? "OSV-Scanner" : "Semgrep"}</td>
-                <td>{label(x.mock ?? "Not started")}</td>
+                <td>{label(x.suggestion ?? "Not started")}</td>
                 <td>{label(x.decision ?? "Pending")}</td>
                 <td>
                   <ChevronRight />
@@ -359,7 +359,7 @@ function App() {
           <p>
             Synthetic data only
             <br />
-            Mock investigator
+            Local investigator
           </p>
         </div>
       </aside>
@@ -707,7 +707,7 @@ function App() {
                 <section>
                   <h2>Export scan results</h2>
                   <p>
-                    Includes original severity, mock suggestion and current
+                    Includes original severity, provider suggestion and current
                     human disposition. Source excerpts, names, notes and raw
                     evidence are excluded.
                   </p>

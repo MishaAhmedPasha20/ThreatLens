@@ -14,7 +14,7 @@
       ],
       "properties": {
         "scope": "Synthetic development fixtures",
-        "job": "349761ea378549398e5723cb21200451",
+        "job": "6a1d8ccb73274ff88ca5a0e6828c80bb",
         "state": "completed",
         "runs": [
           {
@@ -35,10 +35,12 @@
             "text": "Synthetic scanner observation"
           },
           "properties": {
-            "id": "8bd06b68f8ce496699f0f372a2ac4e6b",
+            "id": "78bffef2b0fa4d48927ed33a2bfeb307",
             "path": "credential-a.py",
             "tool": "semgrep",
             "severity": "INFO",
+            "provider": "mock",
+            "suggestion": "likely_false_positive",
             "mock": "likely_false_positive",
             "decision": "needs_review",
             "priority": "informational",

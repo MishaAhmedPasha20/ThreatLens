@@ -115,3 +115,11 @@ FastAPI serves the compiled React application on the same local origin with hash
 Under /api/v1, GET and POST snapshots/{sid}/findings/{finding}/reviews read or append human decisions. Bind the latest investigation, compare sequence numbers and preserve prior records. GET snapshots/{sid}/scans/{job}/summary and /report return the selected job's sanitized state. A new investigation requires fresh review. GET evaluation reads the frozen local result artifact independently from user scans.
 
 The held-out scorer uses an isolated database. Only projected observations reach the mock. See [evaluation](EVALUATION.md) and [portfolio](PORTFOLIO.md).
+
+## Local provider selection
+
+The API selects mock by default. Ollama requests use a proxy-free client that rejects redirects. The model receives only the scoped tool history and identifiers. The gateway applies the same policy to both providers. Reports and audit events preserve provider identity. The optional evaluation writes private results independently of the dashboard artifact.
+
+## Bounded local inference
+
+The Ollama adapter requests get_finding followed by read_source or get_dependency_metadata. Both go through the existing gateway, audit and evidence budget. One schema-constrained model call receives the complete two-receipt history and proposes submit_triage. Independent gateway checks still reject untrusted output. The mock continues its deterministic guidance lookup. An outer monotonic deadline includes local lookups and model waiting. The selected deadline is also the HTTP socket timeout. A late result cannot trigger a tool.

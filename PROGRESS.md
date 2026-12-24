@@ -1,5 +1,29 @@
 # ThreatLens progress
 
+## RC2 handoff - 2026-12-24
+
+Current source candidate v0.1.0-rc.2, based on b401aa7. This supersedes earlier checkpoints. No commit, tag, push, additional model download or publication. Preserve the original databases and mock dashboard artifact.
+
+RC1 used a four-second HTTP timeout and five-second run limit. Warm prefill alone took 5.78 seconds. RC2 obtains two scoped receipts through the gateway and requests one structured submission. The 30-second setting timed out twice. Both fresh development cases passed at 60 and 120 seconds. The shortest passing limit, 60 seconds, was selected before the frozen evaluation.
+
+Qwen 2.5 3B returned 48 validated needs_review suggestions, 96/96 structurally valid citations and zero timeouts. Median 35.883 s, p95 46.074 s. Exact match 8/48. Binary coverage 0/32, binary accuracy undefined, six severe misses and no correct duplicates. See [evaluation](docs/EVALUATION.md). Private result SHA-256 32cce0f3b17c8eb0d3491d342691bdaf8f75cb35f7a096edcea6b4847093ee91.
+
+Clean Windows installation with approved cached resources passed setup, 123 backend tests, three frontend tests, lint, build, startup, isolated scan and browser review. The [Windows record](docs/WINDOWS_SETUP.md) describes limits. Hosted Actions, Linux and macOS remain unverified. Next review these limitations with the owner. Any future policy expansion needs separate approval and fresh labeled inputs. Keep publishing manual.
+
+A separate clean-install scan with local Qwen produced a suggestion in 47.253 seconds. No review was added, the case remained unresolved and all four exports identified Ollama without the synthetic source marker.
+
+## RC1 handoff - 2026-12-24
+
+Local source candidate v0.1.0-rc.1, based on b401aa7. Earlier checkpoints below are historical. The owner approved MIT for original code and a free local Ollama research evaluation. No staging, commit, push, tag, hosted deployment or publication. Keep the original database untouched.
+
+Four focused migration tests and 113 backend tests passed, including HTTP timeout handling. Three frontend tests, build, lint, Docker checks, disposable Chrome review and reports passed. The extracted source needs a new private pytest parent. The corrected instructions passed using existing packages, as did startup, health and dashboard checks. See [release notes](RELEASE_NOTES.md) and [dependency review](docs/DEPENDENCIES.md).
+
+Ollama 0.40.25 and qwen2.5:3b (357c53fb659c) were installed. All 48 CPU investigations timed out before a successful tool call. The two-token smoke test succeeded. No valid AI suggestions. Private result SHA-256 18a9c8c4622c67859619930a73ae7e784fd0a6fcf2d15d1fbe412ddaa4b1e539. See [evaluation](docs/EVALUATION.md).
+
+Next profile first-call latency on new synthetic development cases without weakening limits. Clean dependency installation and hosted Actions remain unverified. Linux and macOS are untested. The owner retains publishing control.
+
+## Earlier checkpoints
+
 ## 2026-12-22 - Repository safeguards
 
 - Started from setup commit 2924489 on main.
@@ -29,6 +53,18 @@ Changed .gitignore, PROGRESS.md and CHANGELOG.md. Added AGENTS.md, PROJECT_CONTE
 
 Offline checks passed for 10 documents and local links, 20 Git paths and SQLite FTS5. git diff --check passed with a line-ending warning. Mermaid rendering and runtime suites were not tested. No application exists yet.
 Previous checkpoint 2026-12-22T22:24:30.5964712+05:00
+
+## 2026-12-23 - GitHub release preparation, migration gate
+
+- [x] Added migration 0004 permitting provider values `mock` and `ollama` without changing old investigation rows.
+- [x] Fixed two SQLite migration failures: a surviving child trigger referenced the temporarily missing parent, and deferred FK accounting rejected the rebuilt table at commit. Migration-only FK enforcement is disabled and a full `foreign_key_check` is mandatory before commit; runtime transactions still enable FK enforcement.
+- [x] Added a populated revision 0003 upgrade regression with investigations, tool calls, run evidence, citations, a suggestion and a human review. Verified preservation, constraint rejection, accepted Ollama provider, immutable triggers, submission guard, review sequence and clean foreign keys.
+- [x] Focused migration tests: 2 passed. Investigator/review focused tests: 29 passed. Full backend suite: 98 passed in 22.93s, one existing Starlette/httpx deprecation warning.
+- [x] Provider protocol and API configuration tests passed with synthetic responses. See the latest checkpoint for real-model status.
+- [ ] Finish installer, platform, license/secrets, full workflow, screenshots, release candidate and documentation review.
+- [ ] Hosted GitHub Actions cannot be verified without an owner-authorized push. No publishing was attempted.
+
+Exact next task: run Ollama fake-transport/security tests, then the complete Python and frontend verification; continue release preparation while leaving real model evaluation and hosted CI explicitly blocked pending approval/push.
 
 ## M1 - Docker setup history
 
@@ -85,3 +121,11 @@ The owner requested the remaining milestones together and approved local fronten
 - M6 prepared the Windows CI workflow, synthetic examples, screenshots, release checklist, interview and resume notes in the [portfolio](docs/PORTFOLIO.md). A clean source copy passed 97 backend tests with the existing pinned Python environment. Fresh offline npm ci, three Vitest tests, ESLint and TypeScript/Vite build passed. Ruff, pip check, 16 documents, 25 Git paths, FTS5 and diff checks passed. Normal owner-session permissions were needed for Vite and local test sockets. Warnings include Starlette TestClient deprecation, ignored client directives and Windows line endings. Reviewed Git-visible files for private material. The example API key field is empty.
 
 Next review and commit the existing M3 index separately. Review remaining changes before staging. A fresh Python install was not performed. Hosted GitHub Actions still requires an authorized push and run verification. No release publication is authorized.
+
+## 2026-12-24 - Local v0.1.0-rc.1 verification
+
+At b401aa7, the 0004 upgrade passed fresh, snapshot, populated 0003 and invalid-orphan rollback tests using temporary databases. Compared saved records and schema guards. SQLite validated a dangling trigger and deferred parent references during the earlier rebuild. A separate full-suite stall was traced to Windows asyncio socketpair creation. Owner-session sockets and a unique ignored pytest base resolved test execution. Corrected the oversized-response message while keeping the limit and assertion.
+
+112 backend tests passed with a Starlette TestClient deprecation warning. Three Vitest tests, ESLint, TypeScript/Vite, dependency consistency and the mock benchmark passed. Mock results reproduced 144 valid citations across 48 cases. Docker isolation and timeout cleanup passed. The offline run returned Semgrep 1 and OSV 0. Chrome verified desktop and mobile review, accept, override and four reports. Refreshed the synthetic screenshots and examples. The evaluation dashboard remains mock-only.
+
+The owner approved the free research runtime and model only. Next verify the extracted source candidate and local model. Hosted CI, clean dependency installation, project licensing and Linux/macOS execution remain unverified. No commit, push, tag or publication.

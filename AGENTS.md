@@ -29,3 +29,17 @@ M3 was approved after M2 commit 56f6ae5. Run docs/M3_LAB.md with the determinist
 ## Local release checkpoint
 
 The owner requested the remaining milestones together. Use docs/DASHBOARD.md for local checks. Preserve any staged M3 changes, keep runtime files ignored and check the frozen evaluation digest. Do not claim a GitHub Actions result until verified after an owner-authorized push. Keep the local synthetic scope and review any proposed publication separately.
+
+## GitHub release preparation
+
+Database revision 0004 adds the optional Ollama provider. Test fresh and populated 0003 upgrades, preserving investigation, evidence, citations, review rows, constraints and triggers before any release work. Keep the mock default. Do not install Ollama or download a model without explicit owner approval. Do not commit, push, tag, publish or deploy. Record hosted CI as pending while the owner has withheld push approval. Treat platform support as tested only where an actual check ran.
+
+## Source candidate checks
+
+Use a fresh GUID pytest base under .threatlens in a Windows session with local socket access. Check both a Git checkout and an extracted ZIP. Preserve the mock dashboard artifact. The owner approved only free local Ollama installation and the selected free research model download. No hosted model, push, release, tag or deployment is authorized.
+
+The owner selected MIT for original code, copyright (c) 2026 Misha Ahmed Pasha. Preserve LICENSE and docs/dependency-licenses.json. The RC1 Qwen evaluation timed out on all 48 cases. Never replace that evidence with smoke tests or claim a usable real-model workflow. Use fresh development inputs for latency diagnosis.
+
+RC2 uses a 60-second Ollama default and permits 30, 60 or 120 seconds only. Benchmark with scripts.benchmark_ollama before freezing configuration. Never use held-out labels to select prompts or settings. Keep per-run artifacts private. The owner approved a disposable clean installation of pinned free dependencies. No additional models are authorized.
+
+RC2 completed 48/48 with no timeouts but deferred every decision. Preserve both historical runs, use new development data for any future experiments and avoid claims of binary accuracy. Keep the default mock, gateway restrictions and human review intact.

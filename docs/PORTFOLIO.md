@@ -40,3 +40,7 @@ Do not claim a production deployment, real LLM accuracy, reduced analyst time, g
 - Review screenshot contents and report redaction before sharing. Only docs/demo/example.sarif is an additional synthetic SARIF exception.
 - After an authorized push, verify the Windows GitHub Actions run. The workflow runs local unit and integration tests without Docker images, credentials or models. Live Docker and browser checks remain local.
 - Keep the repository private unless publication is explicitly approved. No deployment is configured.
+
+## RC2 interview note
+
+A two-token readiness check missed the inference bottleneck. The original first tool request took 13.63 seconds. Collecting evidence through two fixed gateway calls and using one bounded inference eliminated timeouts on the tested CPU. Every case still required a reviewer. Explain the separate [latency and decision measurements](EVALUATION.md) when demonstrating this release.

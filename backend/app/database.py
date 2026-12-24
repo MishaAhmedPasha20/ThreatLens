@@ -23,11 +23,21 @@ def migrate(path: Path = DB) -> None:
     )
     engine = create_engine(URL.create("sqlite", database=str(path)))
     try:
-        with engine.begin() as conn:
-            conn.exec_driver_sql("PRAGMA foreign_keys=ON")
-            conn.exec_driver_sql("BEGIN IMMEDIATE")
-            config.attributes["connection"] = conn
-            command.upgrade(config, "head")
+        # SQLite cannot toggle foreign_keys inside a transaction. Alembic table
+        # rebuilds need it disabled temporarily; verify every relation before
+        # committing so a migration cannot leave a broken database behind.
+        with engine.connect() as conn:
+            conn.exec_driver_sql("PRAGMA foreign_keys=OFF")
+            conn.commit()
+            with conn.begin():
+                conn.exec_driver_sql("BEGIN IMMEDIATE")
+                config.attributes["connection"] = conn
+                command.upgrade(config, "head")
+                violations = conn.exec_driver_sql("PRAGMA foreign_key_check").fetchall()
+                if violations:
+                    raise sqlite3.IntegrityError(
+                        f"Migration produced {len(violations)} foreign-key violations"
+                    )
     finally:
         engine.dispose()
 

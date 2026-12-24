@@ -1,6 +1,7 @@
 """Loopback API. Queue work only. No Docker access is needed here."""
 
 import json
+import os
 import sqlite3
 from pathlib import Path
 from typing import Annotated, Literal
@@ -16,6 +17,7 @@ from backend.app import snapshots as service
 from backend.app.database import DB, transaction
 from backend.app.investigator import Report, investigate, report
 from backend.app.local import LocalOnly
+from backend.app.provider import Ollama, ProviderFailure, mock
 from backend.app.retrieval import search
 
 Limit = Annotated[int, Query(ge=1, le=50)]
@@ -35,6 +37,10 @@ class Registration(Strict):
 
 class Approval(Strict):
     digest: str = Field(pattern="^[0-9a-f]{64}$")
+
+
+class InvestigationRequest(Strict):
+    provider: Literal["mock", "ollama"] | None = None
 
 
 class Ident(BaseModel):
@@ -124,7 +130,7 @@ def create_app(path: Path = DB) -> FastAPI:
         with transaction(path) as db:
             if (
                 db.execute("SELECT version_num FROM alembic_version").fetchone()[0]
-                != "0003"
+                != "0004"
             ):
                 raise HTTPException(503)
         return {"status": "ok"}
@@ -260,9 +266,21 @@ def create_app(path: Path = DB) -> FastAPI:
     history = "/snapshots/{sid}/findings/{finding}/investigations"
 
     @api.post(history, status_code=201)
-    def start_investigation(sid: Key, finding: Key, body: Strict) -> Report:
+    def start_investigation(
+        sid: Key, finding: Key, body: InvestigationRequest
+    ) -> Report:
         with transaction(path, True) as db:
-            return investigate(db, sid, finding)
+            provider_name = body.provider or os.environ.get("AI_PROVIDER", "mock")
+            if provider_name == "mock":
+                return investigate(db, sid, finding, mock, "mock", "fixture-v1")
+            if provider_name == "ollama":
+                model = os.environ.get("AI_MODEL", "")
+                try:
+                    provider = Ollama(model)
+                except ProviderFailure as exc:
+                    raise service.Conflict("Invalid local provider configuration") from exc
+                return investigate(db, sid, finding, provider, "ollama", model)
+            raise service.Conflict("Unknown provider")
 
     @api.get(history)
     def investigations(

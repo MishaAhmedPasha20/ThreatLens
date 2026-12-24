@@ -1,0 +1,2012 @@
+[
+  {
+    "manifest": "backend/requirements-posix-py314.txt",
+    "name": "alembic",
+    "version": "1.20.1",
+    "license": "MIT"
+  },
+  {
+    "manifest": "backend/requirements-posix-py314.txt",
+    "name": "annotated-doc",
+    "version": "0.0.7",
+    "license": "MIT"
+  },
+  {
+    "manifest": "backend/requirements-posix-py314.txt",
+    "name": "annotated-types",
+    "version": "0.8.0",
+    "license": "MIT"
+  },
+  {
+    "manifest": "backend/requirements-posix-py314.txt",
+    "name": "anyio",
+    "version": "4.16.0",
+    "license": "MIT"
+  },
+  {
+    "manifest": "backend/requirements-posix-py314.txt",
+    "name": "certifi",
+    "version": "2026.11.20",
+    "license": "MPL-2.0"
+  },
+  {
+    "manifest": "backend/requirements-posix-py314.txt",
+    "name": "click",
+    "version": "8.5.1",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "manifest": "backend/requirements-posix-py314.txt",
+    "name": "colorama",
+    "version": "0.4.6",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "manifest": "backend/requirements-posix-py314.txt",
+    "name": "fastapi",
+    "version": "0.168.4",
+    "license": "MIT"
+  },
+  {
+    "manifest": "backend/requirements-posix-py314.txt",
+    "name": "h11",
+    "version": "0.16.0",
+    "license": "MIT"
+  },
+  {
+    "manifest": "backend/requirements-posix-py314.txt",
+    "name": "httpcore",
+    "version": "1.0.9",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "manifest": "backend/requirements-posix-py314.txt",
+    "name": "httpx",
+    "version": "0.29.0",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "manifest": "backend/requirements-posix-py314.txt",
+    "name": "idna",
+    "version": "3.22",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "manifest": "backend/requirements-posix-py314.txt",
+    "name": "iniconfig",
+    "version": "2.3.1",
+    "license": "MIT"
+  },
+  {
+    "manifest": "backend/requirements-posix-py314.txt",
+    "name": "Mako",
+    "version": "1.4.3",
+    "license": "MIT"
+  },
+  {
+    "manifest": "backend/requirements-posix-py314.txt",
+    "name": "MarkupSafe",
+    "version": "3.0.4",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "manifest": "backend/requirements-posix-py314.txt",
+    "name": "opentelemetry-api",
+    "version": "1.46.2",
+    "license": "Apache-2.0"
+  },
+  {
+    "manifest": "backend/requirements-posix-py314.txt",
+    "name": "packaging",
+    "version": "26.4",
+    "license": "Apache-2.0 OR BSD-2-Clause"
+  },
+  {
+    "manifest": "backend/requirements-posix-py314.txt",
+    "name": "pluggy",
+    "version": "1.7.0",
+    "license": "MIT"
+  },
+  {
+    "manifest": "backend/requirements-posix-py314.txt",
+    "name": "pydantic",
+    "version": "2.14.4",
+    "license": "MIT"
+  },
+  {
+    "manifest": "backend/requirements-posix-py314.txt",
+    "name": "pydantic_core",
+    "version": "2.50.5",
+    "license": "MIT"
+  },
+  {
+    "manifest": "backend/requirements-posix-py314.txt",
+    "name": "Pygments",
+    "version": "2.21.1",
+    "license": "BSD-2-Clause"
+  },
+  {
+    "manifest": "backend/requirements-posix-py314.txt",
+    "name": "pytest",
+    "version": "9.2.0",
+    "license": "MIT"
+  },
+  {
+    "manifest": "backend/requirements-posix-py314.txt",
+    "name": "ruff",
+    "version": "0.17.8",
+    "license": "MIT"
+  },
+  {
+    "manifest": "backend/requirements-posix-py314.txt",
+    "name": "SQLAlchemy",
+    "version": "2.1.10",
+    "license": "MIT"
+  },
+  {
+    "manifest": "backend/requirements-posix-py314.txt",
+    "name": "starlette",
+    "version": "1.11.2",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "manifest": "backend/requirements-posix-py314.txt",
+    "name": "typing-inspection",
+    "version": "0.4.5",
+    "license": "MIT"
+  },
+  {
+    "manifest": "backend/requirements-posix-py314.txt",
+    "name": "typing_extensions",
+    "version": "4.16.0",
+    "license": "PSF-2.0"
+  },
+  {
+    "manifest": "backend/requirements-posix-py314.txt",
+    "name": "uvicorn",
+    "version": "0.58.0",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "manifest": "backend/requirements-windows-py314.txt",
+    "name": "alembic",
+    "version": "1.20.1",
+    "license": "MIT"
+  },
+  {
+    "manifest": "backend/requirements-windows-py314.txt",
+    "name": "annotated-doc",
+    "version": "0.0.7",
+    "license": "MIT"
+  },
+  {
+    "manifest": "backend/requirements-windows-py314.txt",
+    "name": "annotated-types",
+    "version": "0.8.0",
+    "license": "MIT"
+  },
+  {
+    "manifest": "backend/requirements-windows-py314.txt",
+    "name": "anyio",
+    "version": "4.16.0",
+    "license": "MIT"
+  },
+  {
+    "manifest": "backend/requirements-windows-py314.txt",
+    "name": "certifi",
+    "version": "2026.11.20",
+    "license": "MPL-2.0"
+  },
+  {
+    "manifest": "backend/requirements-windows-py314.txt",
+    "name": "click",
+    "version": "8.5.1",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "manifest": "backend/requirements-windows-py314.txt",
+    "name": "colorama",
+    "version": "0.4.6",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "manifest": "backend/requirements-windows-py314.txt",
+    "name": "fastapi",
+    "version": "0.168.4",
+    "license": "MIT"
+  },
+  {
+    "manifest": "backend/requirements-windows-py314.txt",
+    "name": "h11",
+    "version": "0.16.0",
+    "license": "MIT"
+  },
+  {
+    "manifest": "backend/requirements-windows-py314.txt",
+    "name": "httpcore",
+    "version": "1.0.9",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "manifest": "backend/requirements-windows-py314.txt",
+    "name": "httpx",
+    "version": "0.29.0",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "manifest": "backend/requirements-windows-py314.txt",
+    "name": "idna",
+    "version": "3.22",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "manifest": "backend/requirements-windows-py314.txt",
+    "name": "iniconfig",
+    "version": "2.3.1",
+    "license": "MIT"
+  },
+  {
+    "manifest": "backend/requirements-windows-py314.txt",
+    "name": "Mako",
+    "version": "1.4.3",
+    "license": "MIT"
+  },
+  {
+    "manifest": "backend/requirements-windows-py314.txt",
+    "name": "MarkupSafe",
+    "version": "3.0.4",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "manifest": "backend/requirements-windows-py314.txt",
+    "name": "opentelemetry-api",
+    "version": "1.46.2",
+    "license": "Apache-2.0"
+  },
+  {
+    "manifest": "backend/requirements-windows-py314.txt",
+    "name": "packaging",
+    "version": "26.4",
+    "license": "Apache-2.0 OR BSD-2-Clause"
+  },
+  {
+    "manifest": "backend/requirements-windows-py314.txt",
+    "name": "pluggy",
+    "version": "1.7.0",
+    "license": "MIT"
+  },
+  {
+    "manifest": "backend/requirements-windows-py314.txt",
+    "name": "pydantic",
+    "version": "2.14.4",
+    "license": "MIT"
+  },
+  {
+    "manifest": "backend/requirements-windows-py314.txt",
+    "name": "pydantic_core",
+    "version": "2.50.5",
+    "license": "MIT"
+  },
+  {
+    "manifest": "backend/requirements-windows-py314.txt",
+    "name": "Pygments",
+    "version": "2.21.1",
+    "license": "BSD-2-Clause"
+  },
+  {
+    "manifest": "backend/requirements-windows-py314.txt",
+    "name": "pytest",
+    "version": "9.2.0",
+    "license": "MIT"
+  },
+  {
+    "manifest": "backend/requirements-windows-py314.txt",
+    "name": "ruff",
+    "version": "0.17.8",
+    "license": "MIT"
+  },
+  {
+    "manifest": "backend/requirements-windows-py314.txt",
+    "name": "SQLAlchemy",
+    "version": "2.1.10",
+    "license": "MIT"
+  },
+  {
+    "manifest": "backend/requirements-windows-py314.txt",
+    "name": "starlette",
+    "version": "1.11.2",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "manifest": "backend/requirements-windows-py314.txt",
+    "name": "typing-inspection",
+    "version": "0.4.5",
+    "license": "MIT"
+  },
+  {
+    "manifest": "backend/requirements-windows-py314.txt",
+    "name": "typing_extensions",
+    "version": "4.16.0",
+    "license": "PSF-2.0"
+  },
+  {
+    "manifest": "backend/requirements-windows-py314.txt",
+    "name": "uvicorn",
+    "version": "0.58.0",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@cacheable/memory",
+    "version": "2.2.2",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@cacheable/utils",
+    "version": "2.5.2",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@esbuild/aix-ppc64",
+    "version": "0.28.2",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@esbuild/android-arm",
+    "version": "0.28.2",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@esbuild/android-arm64",
+    "version": "0.28.2",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@esbuild/android-x64",
+    "version": "0.28.2",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@esbuild/darwin-arm64",
+    "version": "0.28.2",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@esbuild/darwin-x64",
+    "version": "0.28.2",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@esbuild/freebsd-arm64",
+    "version": "0.28.2",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@esbuild/freebsd-x64",
+    "version": "0.28.2",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@esbuild/linux-arm",
+    "version": "0.28.2",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@esbuild/linux-arm64",
+    "version": "0.28.2",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@esbuild/linux-ia32",
+    "version": "0.28.2",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@esbuild/linux-loong64",
+    "version": "0.28.2",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@esbuild/linux-mips64el",
+    "version": "0.28.2",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@esbuild/linux-ppc64",
+    "version": "0.28.2",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@esbuild/linux-riscv64",
+    "version": "0.28.2",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@esbuild/linux-s390x",
+    "version": "0.28.2",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@esbuild/linux-x64",
+    "version": "0.28.2",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@esbuild/netbsd-arm64",
+    "version": "0.28.2",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@esbuild/netbsd-x64",
+    "version": "0.28.2",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@esbuild/openbsd-arm64",
+    "version": "0.28.2",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@esbuild/openbsd-x64",
+    "version": "0.28.2",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@esbuild/openharmony-arm64",
+    "version": "0.28.2",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@esbuild/sunos-x64",
+    "version": "0.28.2",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@esbuild/win32-arm64",
+    "version": "0.28.2",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@esbuild/win32-ia32",
+    "version": "0.28.2",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@esbuild/win32-x64",
+    "version": "0.28.2",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@eslint-community/eslint-utils",
+    "version": "4.10.1",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "eslint-visitor-keys",
+    "version": "3.4.3",
+    "license": "Apache-2.0"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@eslint-community/regexpp",
+    "version": "4.12.4",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@eslint/config-array",
+    "version": "0.23.7",
+    "license": "Apache-2.0"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@eslint/config-helpers",
+    "version": "0.7.0",
+    "license": "Apache-2.0"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@eslint/core",
+    "version": "1.2.1",
+    "license": "Apache-2.0"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@eslint/object-schema",
+    "version": "3.0.5",
+    "license": "Apache-2.0"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@eslint/plugin-kit",
+    "version": "0.7.3",
+    "license": "Apache-2.0"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@humanfs/core",
+    "version": "0.19.2",
+    "license": "Apache-2.0"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@humanfs/node",
+    "version": "0.16.8",
+    "license": "Apache-2.0"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@humanfs/types",
+    "version": "0.15.0",
+    "license": "Apache-2.0"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@humanwhocodes/module-importer",
+    "version": "1.0.1",
+    "license": "Apache-2.0"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@humanwhocodes/retry",
+    "version": "0.4.3",
+    "license": "Apache-2.0"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@isaacs/nonrecursive-glob-match",
+    "version": "1.1.10",
+    "license": "BlueOak-1.0.0"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@jridgewell/gen-mapping",
+    "version": "0.3.13",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@jridgewell/remapping",
+    "version": "2.3.5",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@jridgewell/resolve-uri",
+    "version": "3.1.3",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@jridgewell/sourcemap-codec",
+    "version": "1.6.0",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@jridgewell/trace-mapping",
+    "version": "0.3.31",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@keyv/bigmap",
+    "version": "1.3.1",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "hashery",
+    "version": "1.5.1",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "hookified",
+    "version": "1.15.1",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@keyv/serialize",
+    "version": "1.1.1",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@reduxjs/toolkit",
+    "version": "2.17.0",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "reselect",
+    "version": "5.4.0",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@rollup/rollup-android-arm-eabi",
+    "version": "4.71.1",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@rollup/rollup-android-arm64",
+    "version": "4.71.1",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@rollup/rollup-android-x64",
+    "version": "4.71.1",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@rollup/rollup-darwin-arm64",
+    "version": "4.71.1",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@rollup/rollup-darwin-x64",
+    "version": "4.71.1",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@rollup/rollup-freebsd-arm64",
+    "version": "4.71.1",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@rollup/rollup-freebsd-x64",
+    "version": "4.71.1",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@rollup/rollup-linux-arm-gnueabihf",
+    "version": "4.71.1",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@rollup/rollup-linux-arm-musleabihf",
+    "version": "4.71.1",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@rollup/rollup-linux-arm64-gnu",
+    "version": "4.71.1",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@rollup/rollup-linux-arm64-musl",
+    "version": "4.71.1",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@rollup/rollup-linux-loong64-gnu",
+    "version": "4.71.1",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@rollup/rollup-linux-loong64-musl",
+    "version": "4.71.1",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@rollup/rollup-linux-ppc64-gnu",
+    "version": "4.71.1",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@rollup/rollup-linux-ppc64-musl",
+    "version": "4.71.1",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@rollup/rollup-linux-riscv64-gnu",
+    "version": "4.71.1",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@rollup/rollup-linux-riscv64-musl",
+    "version": "4.71.1",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@rollup/rollup-linux-s390x-gnu",
+    "version": "4.71.1",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@rollup/rollup-linux-x64-gnu",
+    "version": "4.71.1",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@rollup/rollup-linux-x64-musl",
+    "version": "4.71.1",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@rollup/rollup-openbsd-x64",
+    "version": "4.71.1",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@rollup/rollup-openharmony-arm64",
+    "version": "4.71.1",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@rollup/rollup-win32-arm64-msvc",
+    "version": "4.71.1",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@rollup/rollup-win32-ia32-msvc",
+    "version": "4.71.1",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@rollup/rollup-win32-x64-gnu",
+    "version": "4.71.1",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@rollup/rollup-win32-x64-msvc",
+    "version": "4.71.1",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@standard-schema/spec",
+    "version": "1.1.0",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@standard-schema/utils",
+    "version": "0.3.0",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@tailwindcss/node",
+    "version": "4.3.5",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@tailwindcss/oxide",
+    "version": "4.3.5",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@tailwindcss/oxide-android-arm64",
+    "version": "4.3.5",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@tailwindcss/oxide-darwin-arm64",
+    "version": "4.3.5",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@tailwindcss/oxide-darwin-x64",
+    "version": "4.3.5",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@tailwindcss/oxide-freebsd-x64",
+    "version": "4.3.5",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@tailwindcss/oxide-linux-arm-gnueabihf",
+    "version": "4.3.5",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@tailwindcss/oxide-linux-arm64-gnu",
+    "version": "4.3.5",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@tailwindcss/oxide-linux-arm64-musl",
+    "version": "4.3.5",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@tailwindcss/oxide-linux-x64-gnu",
+    "version": "4.3.5",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@tailwindcss/oxide-linux-x64-musl",
+    "version": "4.3.5",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@tailwindcss/oxide-wasm32-wasi",
+    "version": "4.3.5",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@emnapi/core",
+    "version": "1.11.3",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@emnapi/runtime",
+    "version": "1.11.3",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@emnapi/wasi-threads",
+    "version": "1.2.3",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@napi-rs/wasm-runtime",
+    "version": "1.2.2",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@tybys/wasm-util",
+    "version": "0.10.3",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "tslib",
+    "version": "2.8.1",
+    "license": "0BSD"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@tailwindcss/oxide-win32-arm64-msvc",
+    "version": "4.3.5",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@tailwindcss/oxide-win32-x64-msvc",
+    "version": "4.3.5",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@tailwindcss/vite",
+    "version": "4.3.5",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@types/chai",
+    "version": "5.2.3",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@types/d3-array",
+    "version": "3.2.2",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@types/d3-color",
+    "version": "3.1.3",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@types/d3-ease",
+    "version": "3.0.2",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@types/d3-interpolate",
+    "version": "3.0.4",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@types/d3-path",
+    "version": "3.1.1",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@types/d3-scale",
+    "version": "4.0.9",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@types/d3-shape",
+    "version": "3.2.0",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@types/d3-time",
+    "version": "3.0.4",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@types/d3-timer",
+    "version": "3.0.2",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@types/deep-eql",
+    "version": "4.0.2",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@types/estree",
+    "version": "1.0.11",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@types/json-schema",
+    "version": "7.0.15",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@types/react",
+    "version": "19.3.4",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@types/react-dom",
+    "version": "19.3.0",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@typescript-eslint/eslint-plugin",
+    "version": "8.77.0",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "ignore",
+    "version": "7.0.18",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@typescript-eslint/parser",
+    "version": "8.77.0",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@typescript-eslint/project-service",
+    "version": "8.77.0",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@typescript-eslint/scope-manager",
+    "version": "8.77.0",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@typescript-eslint/tsconfig-utils",
+    "version": "8.77.0",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@typescript-eslint/type-utils",
+    "version": "8.77.0",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@typescript-eslint/types",
+    "version": "8.77.0",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@typescript-eslint/typescript-estree",
+    "version": "8.77.0",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@typescript-eslint/utils",
+    "version": "8.77.0",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@typescript-eslint/visitor-keys",
+    "version": "8.77.0",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@vitest/expect",
+    "version": "4.1.12",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@vitest/mocker",
+    "version": "4.1.12",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "magic-string",
+    "version": "0.30.21",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@vitest/pretty-format",
+    "version": "4.1.12",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@vitest/runner",
+    "version": "4.1.12",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@vitest/snapshot",
+    "version": "4.1.12",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "magic-string",
+    "version": "0.30.21",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@vitest/spy",
+    "version": "4.1.12",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "@vitest/utils",
+    "version": "4.1.12",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "acorn",
+    "version": "8.19.2",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "acorn-jsx",
+    "version": "5.3.2",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "ajv",
+    "version": "6.15.0",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "assertion-error",
+    "version": "2.0.1",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "balanced-match",
+    "version": "4.0.4",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "brace-expansion",
+    "version": "5.1.6",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "cacheable",
+    "version": "2.6.0",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "chai",
+    "version": "6.3.0",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "convert-source-map",
+    "version": "2.0.0",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "cookie",
+    "version": "1.1.1",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "cross-spawn",
+    "version": "7.1.2",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "csstype",
+    "version": "3.2.4",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "d3-array",
+    "version": "3.2.5",
+    "license": "ISC"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "d3-color",
+    "version": "3.1.1",
+    "license": "ISC"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "d3-ease",
+    "version": "3.0.2",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "d3-format",
+    "version": "3.1.3",
+    "license": "ISC"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "d3-interpolate",
+    "version": "3.0.2",
+    "license": "ISC"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "d3-path",
+    "version": "3.1.1",
+    "license": "ISC"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "d3-scale",
+    "version": "4.0.3",
+    "license": "ISC"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "d3-shape",
+    "version": "3.2.1",
+    "license": "ISC"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "d3-time",
+    "version": "3.1.1",
+    "license": "ISC"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "d3-time-format",
+    "version": "4.1.1",
+    "license": "ISC"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "d3-timer",
+    "version": "3.0.2",
+    "license": "ISC"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "debug",
+    "version": "4.4.3",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "decimal.js-light",
+    "version": "2.5.1",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "deep-is",
+    "version": "0.1.4",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "detect-libc",
+    "version": "2.1.2",
+    "license": "Apache-2.0"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "enhanced-resolve",
+    "version": "5.27.3",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "es-module-lexer",
+    "version": "2.3.2",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "es-toolkit",
+    "version": "1.54.0",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "esbuild",
+    "version": "0.28.2",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "escape-string-regexp",
+    "version": "4.0.0",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "eslint",
+    "version": "10.17.0",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "eslint-scope",
+    "version": "9.1.3",
+    "license": "BSD-2-Clause"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "eslint-visitor-keys",
+    "version": "5.0.1",
+    "license": "Apache-2.0"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "espree",
+    "version": "11.2.0",
+    "license": "BSD-2-Clause"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "esquery",
+    "version": "1.7.0",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "estraverse",
+    "version": "5.3.0",
+    "license": "BSD-2-Clause"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "estree-walker",
+    "version": "3.0.3",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "esutils",
+    "version": "2.0.3",
+    "license": "BSD-2-Clause"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "eventemitter3",
+    "version": "5.0.4",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "expect-type",
+    "version": "1.4.0",
+    "license": "Apache-2.0"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "fast-deep-equal",
+    "version": "3.1.3",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "fast-json-stable-stringify",
+    "version": "2.1.0",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "fast-levenshtein",
+    "version": "2.0.6",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "fdir",
+    "version": "6.5.0",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "file-entry-cache",
+    "version": "11.1.7",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "find-up",
+    "version": "5.0.0",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "flat-cache",
+    "version": "6.1.25",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "flatted",
+    "version": "3.6.1",
+    "license": "ISC"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "fsevents",
+    "version": "2.3.3",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "glob-parent",
+    "version": "6.0.2",
+    "license": "ISC"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "graceful-fs",
+    "version": "4.2.12",
+    "license": "BlueOak-1.0.0"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "hashery",
+    "version": "3.0.6",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "hookified",
+    "version": "3.3.1",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "ignore",
+    "version": "5.3.2",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "immer",
+    "version": "11.2.26",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "imurmurhash",
+    "version": "0.1.4",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "internmap",
+    "version": "2.0.3",
+    "license": "ISC"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "is-extglob",
+    "version": "2.1.1",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "is-glob",
+    "version": "4.0.3",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "isexe",
+    "version": "2.0.0",
+    "license": "ISC"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "jiti",
+    "version": "2.7.0",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "json-schema-traverse",
+    "version": "0.4.1",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "json-stable-stringify-without-jsonify",
+    "version": "1.0.1",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "keyv",
+    "version": "5.6.0",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "levn",
+    "version": "0.4.1",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "lightningcss",
+    "version": "1.33.0",
+    "license": "MPL-2.0"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "lightningcss-android-arm64",
+    "version": "1.33.0",
+    "license": "MPL-2.0"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "lightningcss-darwin-arm64",
+    "version": "1.33.0",
+    "license": "MPL-2.0"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "lightningcss-darwin-x64",
+    "version": "1.33.0",
+    "license": "MPL-2.0"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "lightningcss-freebsd-x64",
+    "version": "1.33.0",
+    "license": "MPL-2.0"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "lightningcss-linux-arm-gnueabihf",
+    "version": "1.33.0",
+    "license": "MPL-2.0"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "lightningcss-linux-arm64-gnu",
+    "version": "1.33.0",
+    "license": "MPL-2.0"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "lightningcss-linux-arm64-musl",
+    "version": "1.33.0",
+    "license": "MPL-2.0"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "lightningcss-linux-x64-gnu",
+    "version": "1.33.0",
+    "license": "MPL-2.0"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "lightningcss-linux-x64-musl",
+    "version": "1.33.0",
+    "license": "MPL-2.0"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "lightningcss-win32-arm64-msvc",
+    "version": "1.33.0",
+    "license": "MPL-2.0"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "lightningcss-win32-x64-msvc",
+    "version": "1.33.0",
+    "license": "MPL-2.0"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "locate-path",
+    "version": "6.0.0",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "lucide-react",
+    "version": "1.96.0",
+    "license": "ISC"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "magic-string",
+    "version": "1.5.3",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "minimatch",
+    "version": "11.0.22",
+    "license": "BlueOak-1.0.0"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "ms",
+    "version": "2.1.3",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "nanoid",
+    "version": "3.3.20",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "natural-compare",
+    "version": "1.4.0",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "obug",
+    "version": "2.2.1",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "optionator",
+    "version": "0.9.4",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "p-limit",
+    "version": "3.1.0",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "p-locate",
+    "version": "5.0.0",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "path-exists",
+    "version": "4.0.0",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "path-key",
+    "version": "3.1.1",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "pathe",
+    "version": "2.0.3",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "picocolors",
+    "version": "1.1.1",
+    "license": "ISC"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "picomatch",
+    "version": "4.0.7",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "playwright-core",
+    "version": "1.66.1",
+    "license": "Apache-2.0"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "postcss",
+    "version": "8.5.35",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "prelude-ls",
+    "version": "1.2.1",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "prettier",
+    "version": "3.10.3",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "punycode",
+    "version": "2.3.1",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "qified",
+    "version": "0.13.4",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "react",
+    "version": "19.3.1",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "react-dom",
+    "version": "19.3.1",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "react-is",
+    "version": "19.3.1",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "react-redux",
+    "version": "9.3.2",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "react-router",
+    "version": "7.18.8",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "react-router-dom",
+    "version": "7.18.8",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "recharts",
+    "version": "3.11.3",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "redux",
+    "version": "5.0.1",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "redux-thunk",
+    "version": "3.1.0",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "reselect",
+    "version": "5.2.0",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "rollup",
+    "version": "4.71.1",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "scheduler",
+    "version": "0.28.0",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "semver",
+    "version": "7.8.6",
+    "license": "ISC"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "set-cookie-parser",
+    "version": "2.7.3",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "shebang-command",
+    "version": "2.0.0",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "shebang-regex",
+    "version": "3.0.0",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "siginfo",
+    "version": "2.0.0",
+    "license": "ISC"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "source-map-js",
+    "version": "1.3.0",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "stackback",
+    "version": "0.0.2",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "std-env",
+    "version": "4.3.0",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "tailwindcss",
+    "version": "4.3.5",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "tapable",
+    "version": "2.3.6",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "tiny-invariant",
+    "version": "1.3.3",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "tinybench",
+    "version": "2.9.0",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "tinyexec",
+    "version": "1.6.0",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "tinyglobby",
+    "version": "0.2.17",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "tinyrainbow",
+    "version": "3.2.1",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "ts-api-utils",
+    "version": "2.5.0",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "type-check",
+    "version": "0.4.0",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "typescript",
+    "version": "5.9.3",
+    "license": "Apache-2.0"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "typescript-eslint",
+    "version": "8.77.0",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "uri-js",
+    "version": "4.4.1",
+    "license": "BSD-2-Clause"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "use-sync-external-store",
+    "version": "1.7.0",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "victory-vendor",
+    "version": "38.2.1",
+    "license": "MIT AND ISC AND BSD-3-Clause"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "vite",
+    "version": "7.3.8",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "vitest",
+    "version": "4.1.12",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "magic-string",
+    "version": "0.30.21",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "which",
+    "version": "2.0.2",
+    "license": "ISC"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "why-is-node-running",
+    "version": "2.3.0",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "word-wrap",
+    "version": "1.2.5",
+    "license": "MIT"
+  },
+  {
+    "manifest": "frontend/package-lock.json",
+    "name": "yocto-queue",
+    "version": "0.1.0",
+    "license": "MIT"
+  }
+]

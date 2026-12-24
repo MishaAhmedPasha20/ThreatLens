@@ -64,3 +64,11 @@ Investigations reference one finding. Tool calls are numbered 1 through 8. Each 
 Reviews require a valid suggestion and a composite investigation/finding reference. The finding and sequence identify a decision. Triggers reject updates, deletes and out-of-order inserts. A write transaction appends a review and its audit event together. The API rejects stale investigations and inconsistent accept or override actions. Exports select only a current decision and preserve severity. Earlier decisions remain accessible through review history.
 
 The evaluation is a versioned artifact under evaluation and uses a disposable database. The proposed evaluation tables are not live application storage.
+
+## Revision 0004
+
+Adds `ollama` to the investigation provider constraint while retaining the `mock` value and all existing investigation records. SQLite cannot alter this CHECK constraint directly, so the migration copies rows into a replacement table and restores the existing indexes and parent-table immutable triggers. SQLite rejects a rename while `valid_submission` refers to the temporarily absent table; the migration removes and restores that trigger in the same transaction. Child triggers remain attached to their original tables.
+
+`backend.app.database.migrate` turns foreign-key enforcement off only on its migration connection, then runs `PRAGMA foreign_key_check` before commit. A violation aborts the transaction. Runtime connections continue to enable foreign keys. Tests upgrade a fresh database and a populated revision 0003 database, then verify records, foreign keys, provider constraints, submission and review-sequence guards, and immutability. The migration does not drop the user's database or downgrade historical rows.
+
+The 0003 regression compares complete rows across eight tables and checks trigger and index names. A separate invalid orphan test confirms that a failed 0004 integrity check restores the 0003 schema and leaves original data intact.

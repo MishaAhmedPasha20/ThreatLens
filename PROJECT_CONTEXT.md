@@ -1,10 +1,36 @@
 # ThreatLens handoff
 
+## RC2 handoff - 2026-12-24
+
+Current source candidate v0.1.0-rc.2, based on b401aa7. This supersedes earlier checkpoints. No commit, tag, push, additional model download or publication. Preserve the original databases and mock dashboard artifact.
+
+RC1 used a four-second HTTP timeout and five-second run limit. Warm prefill alone took 5.78 seconds. RC2 obtains two scoped receipts through the gateway and requests one structured submission. The 30-second setting timed out twice. Both fresh development cases passed at 60 and 120 seconds. The shortest passing limit, 60 seconds, was selected before the frozen evaluation.
+
+Qwen 2.5 3B returned 48 validated needs_review suggestions, 96/96 structurally valid citations and zero timeouts. Median 35.883 s, p95 46.074 s. Exact match 8/48. Binary coverage 0/32, binary accuracy undefined, six severe misses and no correct duplicates. See [evaluation](docs/EVALUATION.md). Private result SHA-256 32cce0f3b17c8eb0d3491d342691bdaf8f75cb35f7a096edcea6b4847093ee91.
+
+Clean Windows installation with approved cached resources passed setup, 123 backend tests, three frontend tests, lint, build, startup, isolated scan and browser review. The [Windows record](docs/WINDOWS_SETUP.md) describes limits. Hosted Actions, Linux and macOS remain unverified. Next review these limitations with the owner. Any future policy expansion needs separate approval and fresh labeled inputs. Keep publishing manual.
+
+A separate clean-install scan with local Qwen produced a suggestion in 47.253 seconds. No review was added, the case remained unresolved and all four exports identified Ollama without the synthetic source marker.
+
+## RC1 handoff - 2026-12-24
+
+Local source candidate v0.1.0-rc.1, based on b401aa7. Earlier checkpoints below are historical. The owner approved MIT for original code and a free local Ollama research evaluation. No staging, commit, push, tag, hosted deployment or publication. Keep the original database untouched.
+
+Four focused migration tests and 113 backend tests passed, including HTTP timeout handling. Three frontend tests, build, lint, Docker checks, disposable Chrome review and reports passed. The extracted source needs a new private pytest parent. The corrected instructions passed using existing packages, as did startup, health and dashboard checks. See [release notes](RELEASE_NOTES.md) and [dependency review](docs/DEPENDENCIES.md).
+
+Ollama 0.40.25 and qwen2.5:3b (357c53fb659c) were installed. All 48 CPU investigations timed out before a successful tool call. The two-token smoke test succeeded. No valid AI suggestions. Private result SHA-256 18a9c8c4622c67859619930a73ae7e784fd0a6fcf2d15d1fbe412ddaa4b1e539. See [evaluation](docs/EVALUATION.md).
+
+Next profile first-call latency on new synthetic development cases without weakening limits. Clean dependency installation and hosted Actions remain unverified. Linux and macOS are untested. The owner retains publishing control.
+
+## Earlier checkpoints
+
 **2026-12-23 - M4 to M6 implemented locally, hosted CI pending.** Local single-user application security triage for developers, AppSec, DevSecOps, analysts, students and authorized reviewers. Preserve the distinction between a scanner observation, an evidence-backed suggestion and a human decision. Never infer exploitability from an alert. Operating system and network scanning are out of scope.
+
+**Release preparation resumed 2026-12-23.** The working tree contains user-authorized release edits; no commit, push, tag, model installation or release was made. Revision 0004 adds Ollama provider storage. Its initial migration failures were traced to SQLite validating a child trigger while the referenced parent table was temporarily absent, then to SQLite's deferred-FK accounting during a parent-table rebuild. The migration now temporarily disables FK enforcement on the dedicated migration connection and refuses to commit unless `PRAGMA foreign_key_check` is clean. Fresh and populated 0003 upgrade tests passed; the full backend suite passed 98 tests. Ollama is not installed, so actual model evaluation awaits owner approval to install/download. Hosted Actions remains unverified because publishing is explicitly out of scope.
 
 ## Implementation inventory
 
-Initial main commit 2924489. Local origin targets the intended GitHub repository and main tracks origin/main. Remote visibility was not queried. Keep private. M0 and the M1 prerequisite checks are committed at 5348c76. M1 is committed at 8f9ace6. M2 is committed at 56f6ae5. M3 is staged. Later changes are unstaged. scripts/check_workspace.py checks initialization and backend/tests/test_fixtures.py validates 19 inert synthetic cases in fixtures/development/cases.json. The workspace check verifies local documentation, Git exclusions and FTS5. Only a mock provider is active. See the final local handoff below for measured results.
+Initial main commit 2924489. Local origin targets the intended GitHub repository and main tracks origin/main. Remote visibility was not queried. Keep private. M0 and the M1 prerequisite checks are committed at 5348c76. M1 is committed at 8f9ace6. M2 is committed at 56f6ae5. M3 was committed at b401aa7. Release changes are unstaged. scripts/check_workspace.py checks initialization and backend/tests/test_fixtures.py validates 19 inert synthetic cases in fixtures/development/cases.json. The workspace check verifies local documentation, Git exclusions and FTS5. Only a mock provider is active. See the final local handoff below for measured results.
 
 [Windows setup](docs/WINDOWS_SETUP.md) records tool versions, commands and blockers. Python 3.12 is preferred but absent from launcher inventory. Native 3.14.7 passed an in-memory FTS5 query. Native Python 3.14.7 .venv created. See backend/requirements-windows-py314.txt for exact installed versions including pytest, Ruff and future backend packages. Compatibility with 3.12 remains untested. Recheck after interpreter selection. Docker execution verified below. No known application bugs can be assessed yet.
 
@@ -69,3 +95,11 @@ The owner requested the remaining milestones together and approved local fronten
 - M6 prepared the Windows CI workflow, synthetic examples, screenshots, release checklist, interview and resume notes in the [portfolio](docs/PORTFOLIO.md). A clean source copy passed 97 backend tests with the existing pinned Python environment. Fresh offline npm ci, three Vitest tests, ESLint and TypeScript/Vite build passed. Ruff, pip check, 16 documents, 25 Git paths, FTS5 and diff checks passed. Normal owner-session permissions were needed for Vite and local test sockets. Warnings include Starlette TestClient deprecation, ignored client directives and Windows line endings. Reviewed Git-visible files for private material. The example API key field is empty.
 
 Next review and commit the existing M3 index separately. Review remaining changes before staging. A fresh Python install was not performed. Hosted GitHub Actions still requires an authorized push and run verification. No release publication is authorized.
+
+## 2026-12-24 - Local v0.1.0-rc.1 verification
+
+At b401aa7, the 0004 upgrade passed fresh, snapshot, populated 0003 and invalid-orphan rollback tests using temporary databases. Compared saved records and schema guards. SQLite validated a dangling trigger and deferred parent references during the earlier rebuild. A separate full-suite stall was traced to Windows asyncio socketpair creation. Owner-session sockets and a unique ignored pytest base resolved test execution. Corrected the oversized-response message while keeping the limit and assertion.
+
+112 backend tests passed with a Starlette TestClient deprecation warning. Three Vitest tests, ESLint, TypeScript/Vite, dependency consistency and the mock benchmark passed. Mock results reproduced 144 valid citations across 48 cases. Docker isolation and timeout cleanup passed. The offline run returned Semgrep 1 and OSV 0. Chrome verified desktop and mobile review, accept, override and four reports. Refreshed the synthetic screenshots and examples. The evaluation dashboard remains mock-only.
+
+The owner approved the free research runtime and model only. Next verify the extracted source candidate and local model. Hosted CI, clean dependency installation, project licensing and Linux/macOS execution remain unverified. No commit, push, tag or publication.

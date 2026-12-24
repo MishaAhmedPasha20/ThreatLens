@@ -9,7 +9,7 @@ const rows: Item[] = ["z.py", "a.py"].map((path, i) => ({
   priority: null,
   action: null,
   severity: "INFO",
-  mock: null,
+  suggestion: null,
 }));
 test("sorting preserves the input", () => {
   expect(filtered(rows, "", "all", false)[0].path).toBe("a.py");

@@ -151,7 +151,7 @@ def test_limits(seeded):
         assert failure.state == "failed" and "secret" not in failure.model_dump_json()
 
 
-def test_api(seeded):
+def test_api(seeded, monkeypatch):
     path, sid, other, ids = seeded
     url = f"/api/v1/snapshots/{sid}/findings/{ids[0]}/investigations"
     with TestClient(
@@ -169,6 +169,20 @@ def test_api(seeded):
         assert client.get(route).json() == report
         assert client.get(route.replace(sid, other)).status_code == 404
         assert client.get(route.replace(ids[0], ids[1])).status_code == 404
+
+        import backend.app.api as api_module
+
+        monkeypatch.setenv("AI_MODEL", "test-model:tag")
+        monkeypatch.setattr(
+            api_module,
+            "Ollama",
+            lambda _model: lambda *_args: ("run_shell", {"command": "denied"}),
+        )
+        ollama = client.post(url, json={"provider": "ollama"})
+        assert ollama.status_code == 201
+        assert ollama.json()["provider"] == "ollama"
+        assert ollama.json()["model"] == "test-model:tag"
+        assert ollama.json()["state"] == "denied"
 
 
 def test_slow_reply(seeded, monkeypatch):
@@ -202,6 +216,165 @@ def test_upgrade_preserves_snapshot(tmp_path):
         s.validate(db, sid)
         assert (
             db.execute("SELECT version_num FROM alembic_version").fetchone()[0]
-            == "0003"
+            == "0004"
         )
         assert not db.execute("PRAGMA foreign_key_check").fetchall()
+
+
+def test_upgrade_0003_preserves_investigations_constraints_and_triggers(tmp_path):
+    """A populated 0003 database upgrades without losing child history or guards."""
+    from alembic import command
+
+    from backend.app import jobs, reviews
+
+    path = tmp_path / "populated-0003.sqlite3"
+    upgrade = command.upgrade
+    with patch.object(command, "upgrade", lambda config, _: upgrade(config, "0003")):
+        migrate(path)
+    with transaction(path, True) as db:
+        repo = s.register(db, s.ALLOWED)
+        sid = s.snapshot(db, repo)
+        s.approve(db, sid, s.CASES)
+        job = s.enqueue(db, sid)
+        active = jobs.claim(db)
+        run = s.uid()
+        db.execute(
+            "INSERT INTO runs VALUES(?,?,?,?,?)",
+            (run, job, "semgrep", "complete", '{"version":"test"}'),
+        )
+        db.execute(
+            "INSERT INTO raw VALUES(?,?,?,?,?)",
+            (s.uid(), run, "stdout", s.sha256(b"{}\n").hexdigest(), b"{}\n"),
+        )
+        file_id = db.execute(
+            "SELECT id FROM files WHERE snapshot=? AND path='credential-a.py'", (sid,)
+        ).fetchone()[0]
+        finding = s.uid()
+        db.execute(
+            "INSERT INTO findings VALUES(?,?,?,?,?,NULL)",
+            (finding, run, file_id, "synthetic-marker", '{"rule":"synthetic-marker"}'),
+        )
+        jobs.transition(db, active, "completed")
+        result = inv.investigate(db, sid, finding)
+        decision = reviews.Decision(
+            investigation=result.id,
+            actor="migration-test",
+            action="accept",
+            disposition=result.suggestion.disposition,
+            priority=result.suggestion.priority,
+            note="Preserve existing review history.",
+            seq=1,
+        )
+        reviews.decide(db, sid, finding, decision)
+
+        def history():
+            return {
+                name: db.execute(f"SELECT * FROM {name} ORDER BY rowid").fetchall()
+                for name in (
+                    "investigations",
+                    "tool_calls",
+                    "run_evidence",
+                    "suggestions",
+                    "citations",
+                    "reviews",
+                    "raw",
+                    "findings",
+                )
+            }
+
+        before = history()
+        guards = set(
+            db.execute(
+                "SELECT type,name FROM sqlite_master WHERE type IN ('trigger','index')"
+            )
+        )
+
+    migrate(path)
+    with transaction(path, True) as db:
+        assert history() == before
+        assert (
+            set(
+                db.execute(
+                    "SELECT type,name FROM sqlite_master WHERE type IN ('trigger','index')"
+                )
+            )
+            == guards
+        )
+        assert (
+            db.execute("SELECT version_num FROM alembic_version").fetchone()[0]
+            == "0004"
+        )
+        assert db.execute("SELECT provider FROM investigations").fetchone()[0] == "mock"
+        assert db.execute("SELECT count(*) FROM tool_calls").fetchone()[0] == len(
+            result.calls
+        )
+        assert db.execute("SELECT count(*) FROM run_evidence").fetchone()[0] == len(
+            result.evidence
+        )
+        assert db.execute("SELECT count(*) FROM suggestions").fetchone()[0] == 1
+        assert db.execute("SELECT count(*) FROM citations").fetchone()[0] == len(
+            result.suggestion.evidence_ids
+        )
+        assert db.execute("SELECT count(*) FROM reviews").fetchone()[0] == 1
+        assert not db.execute("PRAGMA foreign_key_check").fetchall()
+        with pytest.raises(sqlite3.IntegrityError, match="immutable"):
+            db.execute("UPDATE investigations SET model='changed'")
+        with pytest.raises(sqlite3.IntegrityError, match="immutable"):
+            db.execute("DELETE FROM investigations")
+        with pytest.raises(sqlite3.IntegrityError, match="immutable"):
+            db.execute("UPDATE tool_calls SET outcome='changed'")
+        with pytest.raises(sqlite3.IntegrityError, match="immutable"):
+            db.execute("DELETE FROM suggestions")
+        with pytest.raises(sqlite3.IntegrityError, match="invalid sequence"):
+            db.execute(
+                "INSERT INTO reviews(finding,seq,investigation,actor,action,disposition,priority,note) VALUES(?,3,?,'x','accept','needs_review','medium','x')",
+                (finding, result.id),
+            )
+        with pytest.raises(sqlite3.IntegrityError, match="provider"):
+            db.execute(
+                "INSERT INTO investigations VALUES(?,?,?,'x','x','failed',0,CURRENT_TIMESTAMP)",
+                (s.uid(), finding, "other"),
+            )
+        db.execute(
+            "INSERT INTO investigations VALUES(?,?,?,'local-test','x','failed',0,CURRENT_TIMESTAMP)",
+            (s.uid(), finding, "ollama"),
+        )
+        assert not db.execute("PRAGMA foreign_key_check").fetchall()
+        assert (
+            db.execute(
+                "SELECT count(*) FROM sqlite_master WHERE type='trigger' AND name='valid_submission'"
+            ).fetchone()[0]
+            == 1
+        )
+        with pytest.raises(sqlite3.IntegrityError, match="invalid submission"):
+            db.execute(
+                "INSERT INTO suggestions VALUES(?, 'needs_review', 'medium', 'x', 'x', 'x', 1)",
+                (s.uid(),),
+            )
+
+
+def test_upgrade_rejects_orphan_and_rolls_back_schema(tmp_path):
+    from alembic import command
+
+    path = tmp_path / "broken-0003.sqlite3"
+    upgrade = command.upgrade
+    with patch.object(command, "upgrade", lambda config, _: upgrade(config, "0003")):
+        migrate(path)
+    with sqlite3.connect(path) as db:
+        db.row_factory = sqlite3.Row
+        db.execute("PRAGMA foreign_keys=OFF")
+        db.execute("INSERT INTO approvals(snapshot) VALUES ('missing')")
+        before = db.execute("SELECT * FROM sqlite_master ORDER BY name").fetchall()
+    db.close()
+
+    with pytest.raises(sqlite3.IntegrityError, match="foreign-key violations"):
+        migrate(path)
+    with transaction(path) as db:
+        assert (
+            db.execute("SELECT version_num FROM alembic_version").fetchone()[0]
+            == "0003"
+        )
+        assert (
+            db.execute("SELECT * FROM sqlite_master ORDER BY name").fetchall() == before
+        )
+        assert db.execute("SELECT snapshot FROM approvals").fetchone()[0] == "missing"

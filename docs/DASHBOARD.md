@@ -1,6 +1,6 @@
 # Local dashboard and human review
 
-Use Windows PowerShell in the trusted checkout with the pinned Python environment and cached M1 resources. Close an existing server and privately back up the database before migrating. The frontend build is served directly by FastAPI. No separate Vite server is needed.
+Use Windows PowerShell in the trusted checkout with the pinned Python environment and cached M1 resources. Windows scanner execution is tested. Linux and macOS setup is scripted but not tested. Run scripts/setup.ps1 and scripts/start.ps1. Close an existing server and privately back up the database before migrating. The frontend build is served directly by FastAPI. No separate Vite server is needed.
 
 ```powershell
 Set-Location frontend
@@ -33,3 +33,11 @@ From frontend run npm.cmd test, npm.cmd run lint and npm.cmd run build. From roo
 ```powershell
 .\.venv\Scripts\python.exe -m scripts.demo
 ```
+
+## Optional provider
+
+The server reads process environment variables. It does not load .env automatically. To opt in after provisioning a local-only model, set `$env:AI_PROVIDER='ollama'` and `$env:AI_MODEL='qwen2.5:3b'` in the launch terminal before starting the API. Return to mock by setting `$env:AI_PROVIDER='mock'` and restarting. Review shows the saved provider and model. Reports record provider and suggestion. The legacy mock field is null for Ollama. Use the default mock for scripts.demo.
+
+## Inference timing
+
+The API reads OLLAMA_TIMEOUT_SECONDS at investigation time. In the launch terminal use `$env:OLLAMA_TIMEOUT_SECONDS='60'` before starting the server. Allowed values are 30, 60 and 120. Invalid values reject an Ollama request. The setting does not change the five-second mock deadline. On the tested CPU a suggestion can take tens of seconds. Wait for the current request before submitting another write.

@@ -9,7 +9,7 @@ from typing import Literal
 from pydantic import BaseModel
 
 from backend.app.gateway import Denied, Gateway
-from backend.app.provider import Provider, mock
+from backend.app.provider import Ollama, Provider, mock
 from backend.app.snapshots import audit, lookup, uid
 from backend.app.triage import TOOLS, Suggestion
 
@@ -34,7 +34,7 @@ class Evidence(BaseModel):
 class Report(BaseModel):
     id: str
     finding: str
-    provider: Literal["mock"]
+    provider: Literal["mock", "ollama"]
     model: str
     policy: str
     state: Literal["suggested", "timeout", "denied", "failed", "exhausted"]
@@ -47,8 +47,17 @@ class Report(BaseModel):
 
 
 def investigate(
-    db: Connection, sid: str, finding: str, provider: Provider = mock
+    db: Connection,
+    sid: str,
+    finding: str,
+    provider: Provider = mock,
+    provider_name: str = "mock",
+    model: str = "fixture-v1",
 ) -> Report:
+    if provider_name not in ("mock", "ollama") or (
+        provider_name == "ollama" and (not model or len(model) > 128)
+    ):
+        raise ValueError("Invalid provider configuration")
     row = lookup(
         db,
         """SELECT x.*,f.body,f.digest,r.tool FROM findings x JOIN files f ON f.id=x.file
@@ -58,6 +67,7 @@ def investigate(
     )
     key = uid()
     gateway = Gateway(db, row)
+    deadline = provider.timeout if isinstance(provider, Ollama) else SECONDS
     start = monotonic()
     history = []
     calls = []
@@ -67,7 +77,7 @@ def investigate(
         label = "invalid"
         before = set(gateway.evidence)
         try:
-            remaining = SECONDS - (monotonic() - start)
+            remaining = deadline - (monotonic() - start)
             if remaining <= 0:
                 state = "timeout"
                 break
@@ -81,10 +91,10 @@ def investigate(
             if type(tool) is not str or tool not in TOOLS:
                 raise Denied
             label = tool
-            if monotonic() - start >= SECONDS:
+            if monotonic() - start >= deadline:
                 raise TimeoutError
             result = gateway.call(seq, tool, args)
-            if monotonic() - start >= SECONDS:
+            if monotonic() - start >= deadline:
                 raise TimeoutError
         except (Denied, ValueError, TypeError, RecursionError, OverflowError):
             state = "denied"
@@ -107,8 +117,8 @@ def investigate(
     elapsed = int((monotonic() - start) * 1000)
     db.execute(
         """INSERT INTO investigations(id,finding,provider,model,policy,state,elapsed_ms)
-    VALUES(?,?,'mock','fixture-v1','local-v1',?,?)""",
-        (key, finding, state, elapsed),
+    VALUES(?,?,?,?,'local-v1',?,?)""",
+        (key, finding, provider_name, model, state, elapsed),
     )
     db.executemany("INSERT INTO tool_calls VALUES(?,?,?,?)", calls)
     for token, item in gateway.evidence.items():
@@ -132,7 +142,7 @@ def investigate(
             "INSERT INTO citations VALUES(?,?)",
             [(key, token) for token in suggestion.evidence_ids],
         )
-    audit(db, sid, key, "mock_" + state)
+    audit(db, sid, key, provider_name + "_" + state)
     return report(db, sid, finding, key)
 
 

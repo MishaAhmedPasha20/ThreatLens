@@ -6,6 +6,7 @@ Use native Windows PowerShell from the repository root, the pinned 3.14 environm
 
 ```powershell
 $python = '.\.venv\Scripts\python.exe'
+New-Item -ItemType Directory -Force .threatlens | Out-Null
 $testFolder = ".threatlens/test-$([guid]::NewGuid().ToString('N'))"
 & $python -m pytest -q -p no:cacheprovider backend/tests --basetemp $testFolder
 & $python -m ruff check backend scripts

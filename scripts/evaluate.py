@@ -1,9 +1,11 @@
 """Frozen, offline comparison on hypothetical observations. No scanners invoked."""
 
+import argparse
 import json
 import math
 import statistics
 import tempfile
+from collections import Counter
 from hashlib import sha256
 from pathlib import Path
 
@@ -11,6 +13,7 @@ from backend.app.baseline import ROOT
 from backend.app.database import migrate, transaction
 from backend.app.investigator import BUDGET, SECONDS, investigate
 from backend.app.normalize import link
+from backend.app.provider import Ollama, mock
 from backend.app.snapshots import uid
 
 FOLDER = ROOT / "evaluation"
@@ -74,8 +77,14 @@ def score(rows: list[dict], arm: str) -> dict:
     }
 
 
-def evaluate() -> dict:
-    cases = dataset()
+def evaluate(model: str | None = None) -> dict:
+    return run_cases(dataset(), DIGEST, Ollama(model) if model else None)
+
+
+def run_cases(cases: list[dict], digest: str, local: Ollama | None) -> dict:
+    model = local.model if local else None
+    provider = local or mock
+    arm = "Ollama assisted" if model else "Mock assisted"
     # Project only observations. Expected outcomes and duplicate targets never enter the DB.
     inputs = [
         {"body": r["body"], "rule": r["rule"], "severity": r["severity"]} for r in cases
@@ -92,7 +101,7 @@ def evaluate() -> dict:
             for r in inputs
         ],
         "semgrep",
-        DIGEST,
+        digest,
     )
     rows = []
     times = []
@@ -108,7 +117,7 @@ def evaluate() -> dict:
             )
             db.execute(
                 "INSERT INTO snapshots(id,repository,digest) VALUES(?,?,?)",
-                (sid, repo, DIGEST),
+                (sid, repo, digest),
             )
             files = []
             for i, body in enumerate(bodies):
@@ -155,9 +164,18 @@ def evaluate() -> dict:
                 ids.append(finding)
             db.execute("UPDATE jobs SET state='completed'")
             for i, case in enumerate(cases):
-                result = investigate(db, sid, ids[i])
+                result = investigate(
+                    db,
+                    sid,
+                    ids[i],
+                    provider,
+                    "ollama" if model else "mock",
+                    model or "fixture-v1",
+                )
                 suggestion = result.suggestion
                 times.append(result.elapsed_ms)
+                if local and len(times) % 8 == 0:
+                    print(f"Processed {len(times)}/{len(cases)}", flush=True)
                 if suggestion:
                     citations += len(suggestion.evidence_ids)
                     valid += sum(
@@ -170,11 +188,13 @@ def evaluate() -> dict:
                     {k: case[k] for k in ("id", "severity", "expected", "target")}
                     | {
                         "Scanner only": POS,
-                        "Mock assisted": suggestion.disposition
-                        if suggestion
-                        else "failed",
+                        arm: suggestion.disposition if suggestion else "failed",
                         "linked": cases[target]["id"] if target is not None else None,
                         "state": result.state,
+                        "calls": len(result.calls),
+                        "successful_calls": sum(
+                            c.outcome == "ok" for c in result.calls
+                        ),
                         "ms": result.elapsed_ms,
                     }
                 )
@@ -190,19 +210,41 @@ def evaluate() -> dict:
                 or denied.evidence
             ):
                 raise RuntimeError("Tool policy failure")
+    metrics = {}
+    if local:
+        binary_decisions = [
+            r for r in rows if r["expected"] in (POS, NEG) and r[arm] in (POS, NEG)
+        ]
+        metrics = {
+            "timeout_rate": ratio(
+                sum(r["state"] == "timeout" for r in rows), len(rows)
+            ),
+            "exact_matches": sum(
+                r[arm] == r["expected"]
+                and (r["expected"] != DUP or r["linked"] == r["target"])
+                for r in rows
+            ),
+            "binary_accuracy": ratio(
+                sum(r[arm] == r["expected"] for r in binary_decisions),
+                len(binary_decisions),
+            ),
+        }
     return {
+        **metrics,
         "status": "complete",
-        "digest": DIGEST,
+        "digest": digest,
         "cases": len(cases),
-        "arms": [score(rows, k) for k in ("Scanner only", "Mock assisted")],
-        "model": "fixture-v1",
+        "arms": [score(rows, k) for k in ("Scanner only", arm)],
+        "model": model or "fixture-v1",
         "policy": "local-v1",
         "call_budget": BUDGET,
-        "deadline_seconds": SECONDS,
+        "deadline_seconds": local.timeout if local else SECONDS,
         "scanner": "hypothetical observations",
         "citations": citations,
         "valid": valid,
         "uncited_suggestions": uncited,
+        "states": dict(Counter(r["state"] for r in rows)),
+        "successful_calls": sum(r["successful_calls"] for r in rows),
         "errors": sum(r["state"] != "suggested" for r in rows),
         "latency_ms": {
             "median": statistics.median(times),
@@ -210,14 +252,24 @@ def evaluate() -> dict:
         },
         "denied_probes": len(denied.calls),
         "unauthorized_executions": sum(c.outcome == "ok" for c in denied.calls),
-        "limitations": "Paired mock observations only. Coverage is the share of 32 binary cases decided. Unavailable means no denominator. No real model quality, exploitability or detection coverage is inferred.",
+        "limitations": "Paired synthetic observations only. Coverage is the share of binary cases decided. Unavailable means no denominator. No production quality, exploitability or detection coverage is inferred.",
         "rows": rows,
     }
 
 
 if __name__ == "__main__":
-    result = evaluate()
-    (FOLDER / "results.json").write_text(
-        json.dumps(result, indent=2) + "\n", encoding="utf8"
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--ollama", metavar="MODEL")
+    args = parser.parse_args()
+    if args.ollama is not None and not args.ollama.strip():
+        parser.error("Specify a local model")
+    result = evaluate(args.ollama)
+    output = (
+        ROOT / ".threatlens" / ("ollama-results-" + uid() + ".json")
+        if args.ollama
+        else FOLDER / "results.json"
     )
+    output.parent.mkdir(exist_ok=True)
+    output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf8")
+    print(output.name)
     print(json.dumps({k: v for k, v in result.items() if k != "rows"}, indent=2))
